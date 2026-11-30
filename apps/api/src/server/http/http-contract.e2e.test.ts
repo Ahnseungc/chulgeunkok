@@ -1,6 +1,6 @@
 import { ERROR_CODES } from '@chulgeunkok/domain/error-codes';
 import { Body, Controller, Delete, Get, HttpCode, Post } from '@nestjs/common';
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
 import { createTestApp, type TestApp } from '@/testing/create-test-app';
@@ -79,6 +79,10 @@ afterAll(async () => {
   await t.close();
 });
 
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
+
 const postJson = (path: string, body: string) =>
   t.request().post(path).set('content-type', 'application/json').send(body);
 
@@ -97,6 +101,35 @@ describe('HTTP 공통 계약', () => {
     const token = (await t.cookieFor('staff')).split('=')[1];
     const res = await t.request().get('/api/v1/__test/me').set('authorization', `Bearer ${token}`);
     expect([res.status, res.body]).toEqual([200, { userId: 'staff' }]);
+  });
+
+  it('DEV_AUTH=1이면 x-dev-user-id 를 사용자로 쓴다', async () => {
+    vi.stubEnv('DEV_AUTH', '1');
+    const res = await t.request().get('/api/v1/__test/me').set('x-dev-user-id', 'u1');
+    expect([res.status, res.body]).toEqual([200, { userId: 'u1' }]);
+  });
+
+  it('DEV_AUTH=1이면 dev_user_id 쿠키도 사용자로 쓴다', async () => {
+    vi.stubEnv('DEV_AUTH', '1');
+    const res = await t.request().get('/api/v1/__test/me').set('cookie', 'dev_user_id=u2');
+    expect([res.status, res.body]).toEqual([200, { userId: 'u2' }]);
+  });
+
+  it('production 에서는 DEV_AUTH=1이어도 x-dev-user-id·dev_user_id 를 무시한다', async () => {
+    vi.stubEnv('DEV_AUTH', '1');
+    vi.stubEnv('NODE_ENV', 'production');
+    const res = await t
+      .request()
+      .get('/api/v1/__test/me')
+      .set('x-dev-user-id', 'u1')
+      .set('cookie', 'dev_user_id=u2');
+    expect([res.status, res.body.error.code]).toEqual([401, 'UNAUTHENTICATED']);
+  });
+
+  it('DEV_AUTH 가 꺼져 있으면 x-dev-user-id 를 무시한다', async () => {
+    vi.stubEnv('DEV_AUTH', '0');
+    const res = await t.request().get('/api/v1/__test/me').set('x-dev-user-id', 'u1');
+    expect(res.status).toBe(401);
   });
 
   it('body 검증 실패는 400 VALIDATION_FAILED, details 는 flatten 결과', async () => {
