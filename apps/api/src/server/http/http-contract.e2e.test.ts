@@ -87,6 +87,11 @@ const postJson = (path: string, body: string) =>
   t.request().post(path).set('content-type', 'application/json').send(body);
 
 describe('HTTP 공통 계약', () => {
+  it('응답에 ETag 를 붙이지 않는다', async () => {
+    const res = await t.request().get('/api/v1/__test/public');
+    expect([res.status, res.headers.etag]).toEqual([200, undefined]);
+  });
+
   it('세션이 없으면 401 UNAUTHENTICATED', async () => {
     const res = await t.request().get('/api/v1/__test/me');
     expect([res.status, res.body.error.code]).toEqual([401, 'UNAUTHENTICATED']);

@@ -11,6 +11,8 @@ const JSON_BODY_LIMIT = '1mb';
  * 세션 가드는 AppModule 의 APP_GUARD
  */
 export function configureApp(app: NestExpressApplication): void {
+  // Express 기본 ETag·304 는 Next 에 없던 동작이라 끈다
+  app.set('etag', false);
   app.use(cookieParser());
   app.useBodyParser('json', { limit: JSON_BODY_LIMIT });
   app.use(convertBodyParserError);
