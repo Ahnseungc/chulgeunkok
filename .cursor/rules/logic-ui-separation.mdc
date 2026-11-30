@@ -15,7 +15,7 @@ alwaysApply: false
 | 조회·쓰기·폼 상태 | `features/<domain>/ui/useXxx.ts` | `useStoreSettings.ts`, `useTermsForm.ts` |
 | 표시 조각 (props만) | `features/<domain>/ui/*.tsx` | `TermsSummary.tsx`, `StoreQrCard.tsx` |
 | 라벨·문구 맵 | `features/<domain>/ui/*-labels.ts` | `member-labels.ts` |
-| 순수 규칙·계산 | `features/<domain>/model/*.ts` | `work-time.ts`, `labor-rules.ts` |
+| 순수 규칙·계산 | `packages/domain/src/<domain>/model/*.ts` | `work-time.ts`, `labor-rules.ts` |
 | 라우트 | `app/**/page.tsx` — params 풀고 `*Screen` 하나 렌더 | `app/owner/[storeId]/members/page.tsx` |
 
 - 화면에서 GET 하나면 `useApiResource` 직접 호출 OK (`MembersScreen`). 쓰기·여러 상태가 붙으면 `useXxx` 훅으로 뺀다.

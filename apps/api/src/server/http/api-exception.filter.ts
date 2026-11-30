@@ -9,7 +9,7 @@ import { invalidJsonError } from './zod-params';
 const BODY_PARSER_ERROR_TYPES = new Set(['entity.parse.failed', 'entity.too.large']);
 
 /**
- * 전역 예외 필터. web `define-route` toErrorResponse 와 같은 바디 `{ error: { code, message, details } }`.
+ * 전역 예외 필터. Next 시절 `toErrorResponse` 와 같은 바디 `{ error: { code, message, details } }`.
  * 없는 경로·틀린 메서드(Nest NotFoundException)는 NOT_FOUND JSON 404
  */
 @Catch()

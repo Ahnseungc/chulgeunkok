@@ -1,8 +1,8 @@
 ---
 name: zod-validation-first
 description: >-
-  출근콕 Zod 검증 워크플로: /api/v1 body·query 는 features/<domain>/schema.ts + defineRoute,
-  공용 값은 shared/schema/common.ts, 외부 API 응답·앱 메시지는 safeParse. Use when user mentions
+  출근콕 Zod 검증 워크플로: /api/v1 body·query 는 packages/domain/src/<domain>/schema.ts + 컨트롤러 @ZodBody/@ZodQuery,
+  공용 값은 packages/domain/src/common/schema.ts, 외부 API 응답·앱 메시지는 safeParse. Use when user mentions
   zod, schema, validation, 유효성 검사, 폼 검증, 파라미터 검증, API 응답 검증.
 ---
 
@@ -12,7 +12,7 @@ description: >-
 
 ## 1. 새 API 입력
 
-1. `features/<domain>/schema.ts` 에 스키마 + 타입
+1. `packages/domain/src/<domain>/schema.ts` 에 스키마 + 타입
 
 ```ts
 export const UpdateMemberBody = z
@@ -21,8 +21,8 @@ export const UpdateMemberBody = z
 export type UpdateMemberInput = z.infer<typeof UpdateMemberBody>;
 ```
 
-2. 공용 값은 `shared/schema/common.ts` 재사용 (`KoreanMobilePhone`, `LocalDate`, `IsoDateTime`, `Reason`, `IdempotencyKey`, `HeadcountBand`).
-3. 라우트: `defineRoute({ body: UpdateMemberBody }, async ({ body }) => ...)` — 실패는 자동 `400 VALIDATION_FAILED` + `details`.
+2. 공용 값은 `packages/domain/src/common/schema.ts` 재사용 (`KoreanMobilePhone`, `LocalDate`, `IsoDateTime`, `Reason`, `IdempotencyKey`, `HeadcountBand`).
+3. 컨트롤러: `@ZodBody(UpdateMemberBody) body: z.infer<typeof UpdateMemberBody>` — 실패는 자동 `400 VALIDATION_FAILED` + `details`.
 4. 스키마 테스트: 정상·거부 각 1개 이상 (`labor/schema.test.ts` 참고).
 
 ## 2. 외부 응답

@@ -13,11 +13,12 @@ alwaysApply: false
 | React 컴포넌트 | PascalCase | `MembersScreen.tsx`, `InviteQrSheet.tsx`, `shared/ui/AppLink.tsx` |
 | 화면 단위 컴포넌트 | `*Screen.tsx` | `features/store/ui/SettingsScreen.tsx` |
 | 훅 | `useXxx.ts` | `features/store/ui/useStoreSettings.ts`, `shared/lib/useApiResource.ts` |
-| 서버 서비스 | kebab-case `*-service.ts` | `features/staff/server/member-service.ts` |
-| 순수 규칙·타입 | kebab-case | `model/work-time.ts`, `model/member-types.ts` |
+| 서버 서비스 | kebab-case `*-service.ts` | `apps/api/src/features/staff/server/member-service.ts` |
+| 순수 규칙·타입 | kebab-case (`packages/domain`) | `payroll/model/work-time.ts`, `staff/model/member-types.ts` |
 | UI 라벨 상수 | kebab-case `*-labels.ts` | `features/staff/ui/member-labels.ts` |
-| 테스트 | 대상 옆 `*.test.ts` | `model/work-time.test.ts` |
-| 라우트 | Next 규칙 | `app/api/v1/stores/[storeId]/members/route.ts` |
+| 테스트 | 대상 옆 `*.test.ts` (컨트롤러 e2e 는 `*.e2e.test.ts`) | `payroll/model/work-time.test.ts` |
+| 페이지 라우트 | Next 규칙 | `app/owner/[storeId]/members/page.tsx` |
+| API 컨트롤러·모듈 | kebab-case `*.controller.ts`·`*.module.ts` | `apps/api/src/features/staff/staff.controller.ts` |
 
 ## 2. 식별자
 
@@ -27,16 +28,16 @@ alwaysApply: false
 - boolean: `is~`/`has~`/`can~` (`isWorking`, `hasTerms`, `canGoBack`).
 - 핸들러: 내부 `handleXxx`, props `onXxx` (`onClose`).
 - Zod 스키마 이름: 요청 body `XxxBody`, query `XxxQuery`, 공용 값 `KoreanMobilePhone`·`LocalDate`.
-- API 응답 타입: `XxxDto` (`model/*-types.ts`).
+- API 응답 타입: `XxxDto` (`packages/domain` `model/*-types.ts`).
 
 ## 3. 타입 위치
 
 | 범위 | 위치 |
 |------|------|
 | 한 파일 전용 | 그 파일 상단 |
-| 도메인 DTO·공용 타입 (서버·UI 공유) | `features/<domain>/model/<name>-types.ts` |
-| 요청 입력 타입 | `features/<domain>/schema.ts` 에서 `z.infer` |
-| 여러 도메인 공용 스키마 | `shared/schema/common.ts` |
+| 도메인 DTO·공용 타입 (서버·UI 공유) | `packages/domain/src/<domain>/model/<name>-types.ts` |
+| 요청 입력 타입 | `packages/domain/src/<domain>/schema.ts` 에서 `z.infer` |
+| 여러 도메인 공용 스키마 | `packages/domain/src/common/schema.ts` |
 | DB 모델 | `@chulgeunkok/db` 의 Prisma 타입 (`import type { Membership } from '@chulgeunkok/db'`) |
 | 웹 ↔ 앱 메시지 | `packages/app-bridge/src/index.ts` |
 

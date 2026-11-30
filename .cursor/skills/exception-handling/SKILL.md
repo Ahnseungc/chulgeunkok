@@ -1,7 +1,7 @@
 ---
 name: exception-handling
 description: >-
-  출근콕 로직 변경 시 실패 경로 필수: 서버는 ApiError throw → defineRoute 변환, 클라이언트는
+  출근콕 로직 변경 시 실패 경로 필수: 서버는 ApiError throw → ApiExceptionFilter 변환, 클라이언트는
   apiFetch 의 ApiRequestError → errorMessageOf → 인라인 role=alert 문구. 빈 catch 금지.
   Use when writing logic, API, services, hooks, catch, 예외처리, 에러처리, try/catch, 실패 경로.
 ---
@@ -14,9 +14,9 @@ description: >-
 
 | 위치 | 하는 일 |
 |------|---------|
-| 서비스 `features/<domain>/server/*` | 조건 불충족 → `throw new ApiError('CODE', { details })`. try/catch 로 감싸지 않음 |
-| 외부 연동 `server/integrations/*` | `safeParse` 실패·타임아웃 → 도메인 코드 (`PLACE_SEARCH_FAILED`) |
-| 라우트 | `defineRoute` 가 처리. 추가 코드 없음 |
+| 서비스 `apps/api/src/features/<domain>/server/*` | 조건 불충족 → `throw new ApiError('CODE', { details })`. try/catch 로 감싸지 않음 |
+| 외부 연동 `apps/api/src/server/integrations/*` | `safeParse` 실패·타임아웃 → 도메인 코드 (`PLACE_SEARCH_FAILED`) |
+| 컨트롤러 | `ApiExceptionFilter` 가 처리. 추가 코드 없음 |
 | 조회 훅 | `useApiResource` → `errorMessage` |
 | 액션 훅 | `try { await apiFetch } catch (e) { setMessage({ text: errorMessageOf(e), error: true }) } finally { setPending(false) }` |
 | 코드별 분기 | `error instanceof ApiRequestError && error.code === '...'` (+ `error.details`) |
@@ -24,7 +24,7 @@ description: >-
 
 ## 2. 새 에러 코드
 
-1. `apps/web/src/server/http/error-codes.ts` 에 `{ status, message }` (사용자 노출 한국어)
+1. `packages/domain/src/error-codes.ts` 에 `{ status, message }` (사용자 노출 한국어)
 2. `docs/specs/<domain>/README.md` "에러 코드" 절에 추가
 3. 서비스 테스트에 `rejects.toMatchObject({ code: '...' })` 케이스
 

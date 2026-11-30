@@ -19,7 +19,7 @@ alwaysApply: true
 그룹 사이에 빈 줄 한 줄:
 
 1. 외부 패키지 (`react`, `next/*`, `@seed-design/react`, `@ahnseungchan/webviewkit`, `zod`, `@chulgeunkok/*` 워크스페이스 패키지)
-2. 내부 alias `@/` (`@/shared/...`, `@/server/...`, `@/features/...`)
+2. 내부 alias `@/` (web: `@/shared/...`, `@/features/...` / api: `@/server/...`, `@/features/...`)
 3. 상대 경로 (`../model/...`, `./...`)
 
 타입만 가져오면 `import type`. 같은 모듈의 값+타입이면 `import { ApiError, type ApiErrorBody } from './api-error'`.
@@ -46,7 +46,7 @@ import type { MemberSummaryDto } from '../model/member-types';
 ## 4. TypeScript
 
 - `strict` + `noUncheckedIndexedAccess` (`apps/web/tsconfig.json`). 인덱스 접근은 `undefined` 처리.
-- `any` 금지 → `unknown` + 좁히기. 불가피하면 이유 주석 (`define-route.ts`의 `ZodType<T, any, unknown>` 처럼).
+- `any` 금지 → `unknown` + 좁히기. 불가피하면 이유 주석 (`zod-params.ts` 의 `ZodType<T, ZodTypeDef, unknown>` 처럼 입력 타입만 느슨하게).
 - non-null `!` 최소화.
 - 객체 모양은 `interface`, union·유틸은 `type`. Zod 스키마와 타입은 같은 이름 (`export const X = z...; export type X = z.infer<typeof X>`).
 - 라우트 문자열은 `typedRoutes` 대상이다. `href`는 `Route<T>` 로 받는다 (`AppLink`).

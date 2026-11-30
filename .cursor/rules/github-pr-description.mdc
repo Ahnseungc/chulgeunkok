@@ -14,7 +14,7 @@ PR 템플릿 파일은 없다. 아래 섹션 순서를 쓴다.
 1. `gh pr create --body-file <파일>` — 본문에 리터럴 `\n` 금지.
 2. 변경 사항은 `- ` 불릿, 파일·명령·env 이름은 백틱.
 3. 관련 스펙 절을 링크한다 (`docs/specs/staff/README.md` §5).
-4. 새 환경 변수가 있으면 이름·용도와 `apps/web/.env.example` 갱신 여부를 적는다.
+4. 새 환경 변수가 있으면 이름·용도와 `apps/api/.env.example`(web 변수면 `apps/web/.env.example`) 갱신 여부를 적는다.
 5. DB 마이그레이션이 있으면 폴더 이름(`packages/db/prisma/migrations/000N_...`)을 적는다.
 
 ## 섹션

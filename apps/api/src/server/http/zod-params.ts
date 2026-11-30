@@ -9,7 +9,7 @@ type Schema<T> = ZodType<T, ZodTypeDef, unknown>;
 
 /**
  * JSON 본문을 Zod 로 검증한다. 실패하면 ZodError → 필터가 VALIDATION_FAILED + flatten().
- * JSON 이 아니거나 본문이 비면 web `readJson` 과 같은 문구로 VALIDATION_FAILED
+ * JSON 이 아니거나 본문이 비면 Next 시절 `readJson` 과 같은 문구로 VALIDATION_FAILED
  */
 export const ZodBody = <T>(schema: Schema<T>): ParameterDecorator => parseBody({ schema });
 
@@ -35,7 +35,7 @@ const parseQuery = createParamDecorator(({ schema }: SchemaData, ctx: ExecutionC
   return schema.parse(Object.fromEntries(new URL(req.originalUrl, 'http://x').searchParams));
 });
 
-/** web `define-route` readJson 과 같은 문구 */
+/** Next 시절 `readJson` 과 같은 문구 */
 export function invalidJsonError(details?: unknown): ApiError {
   return new ApiError('VALIDATION_FAILED', { message: '요청 본문이 올바른 JSON이 아니에요.', details });
 }

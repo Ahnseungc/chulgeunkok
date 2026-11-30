@@ -11,7 +11,7 @@ alwaysApply: true
 
 - **모든 응답은 한국어**로 작성합니다.
 - 기술 용어는 문맥에 따라 영문과 한글을 섞어 씁니다. (예: Route Handler / 라우트 핸들러)
-- 사용자에게 보이는 문구(에러 메시지·버튼·안내)는 기존 톤을 따릅니다: `~해요`, `~해 주세요` (`apps/web/src/server/http/error-codes.ts` 참고).
+- 사용자에게 보이는 문구(에러 메시지·버튼·안내)는 기존 톤을 따릅니다: `~해요`, `~해 주세요` (`packages/domain/src/error-codes.ts` 참고).
 
 ## 2. 응답 스타일
 

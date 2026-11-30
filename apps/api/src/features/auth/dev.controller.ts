@@ -35,7 +35,7 @@ export class DevController {
     }
     if (process.env.DEV_AUTH !== '1') {
       res.status(409).json({
-        error: { code: 'DEV_AUTH_DISABLED', message: 'apps/web/.env 에 DEV_AUTH="1" 을 넣고 dev 서버를 다시 켜 주세요.' },
+        error: { code: 'DEV_AUTH_DISABLED', message: 'apps/api/.env 에 DEV_AUTH="1" 을 넣고 dev 서버를 다시 켜 주세요.' },
       });
       return;
     }

@@ -15,7 +15,7 @@ QR 기반 소규모 매장 근태관리 SaaS. 코드를 작성·수정·리뷰�
 | `code-style.mdc` | 포맷(lint·prettier 없음, 기존 코드 기준), import 순서, React·TS 관례 |
 | `naming-types.mdc` | 파일·식별자 네이밍, DTO·스키마 타입 위치 |
 | `clean-code-quality.mdc` | 이름·매직 넘버·함수 크기/인자·조건 Depth≤2, 완료 전 `pnpm typecheck`/`pnpm test` |
-| `exception-handling.mdc` | 서버 `ApiError` → `defineRoute` → `ApiRequestError` → 인라인 `role="alert"`. 빈 catch 금지 |
+| `exception-handling.mdc` | 서버 `ApiError` → `ApiExceptionFilter` → `ApiRequestError` → 인라인 `role="alert"`. 빈 catch 금지 |
 | `api-routes.mdc` | `/api/v1` Nest 컨트롤러(`ZodBody`/`ZodQuery`·`@Public`·`@HttpCode(200)`)·서비스(`(db, input)`, `requireMembership`)·`error-codes.ts` |
 | `zod-validation-first.mdc` | body·query·외부 응답·앱 메시지는 Zod 통과 값만 |
 | `state-data-management.mdc` | `apiFetch`·`useApiResource`·`usePolling`·도메인 훅 (TanStack Query 없음) |

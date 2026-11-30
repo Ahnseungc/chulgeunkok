@@ -43,7 +43,7 @@ description: >-
 ### 1) 사다리 — 걸리는 첫 칸에서 멈춤
 
 1. 아예 안 만들어도 되나? (YAGNI)
-2. 이 코드베이스에 이미 있나? → 재사용 (다시 쓰지 말 것). 먼저 볼 곳: `apps/web/src/shared/{lib,ui,schema,motion}`, `apps/web/src/server/`, 같은 도메인 `features/<domain>/`, `packages/app-bridge`
+2. 이 코드베이스에 이미 있나? → 재사용 (다시 쓰지 말 것). 먼저 볼 곳: `apps/web/src/shared/{lib,ui,motion}`, `apps/api/src/server/`, `packages/domain`, 같은 도메인 `features/<domain>/`, `packages/app-bridge`
 3. 표준 라이브러리로 되나?
 4. 네이티브/플랫폼 기능으로 되나?
 5. 이미 설치된 의존성으로 되나? (Seed, webviewkit, es-toolkit, zod, framer-motion)
