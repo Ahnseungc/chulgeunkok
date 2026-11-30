@@ -6,13 +6,13 @@
 import { Prisma, type DbClient, type DeductionType, type Payslip, type PayslipLine, type PrismaClient } from '@chulgeunkok/db';
 
 import { findEffectiveTerms } from '@/features/attendance/server/punch-context';
-import type { PayrollMemberDto } from '@/features/payroll/model/payroll-types';
-import { getStorePayPeriod, localMidnight, payPeriodConfigOf, toLocalDate, type PayPeriod } from '@/features/payroll/model/work-time';
+import type { PayrollMemberDto } from '@chulgeunkok/domain/payroll/model/payroll-types';
+import { getStorePayPeriod, localMidnight, payPeriodConfigOf, toLocalDate, type PayPeriod } from '@chulgeunkok/domain/payroll/model/work-time';
 import { resolvePeriod } from '@/features/payroll/server/period-attendances';
 import { computePayroll } from '@/features/payroll/server/payroll-service';
 
-import { buildEarningLines, hasCalculatedChange, mergeLines, payDateFor, summaryOf, totalsOf } from '../model/payslip-calc';
-import { CUSTOM_CODE, type LineDraft, type PayslipLineDto } from '../model/payslip-types';
+import { buildEarningLines, hasCalculatedChange, mergeLines, payDateFor, summaryOf, totalsOf } from '@chulgeunkok/domain/payslip/model/payslip-calc';
+import { CUSTOM_CODE, type LineDraft, type PayslipLineDto } from '@chulgeunkok/domain/payslip/model/payslip-types';
 
 /** 일배치가 보는 끝난 정산 기간 수. 사업장 규모 소급 90일을 덮는다 (§4.3) */
 const JOB_PERIOD_COUNT = 3;

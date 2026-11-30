@@ -6,7 +6,7 @@ import { useState } from 'react';
 import { apiFetch, ApiRequestError } from '@/shared/lib/api-client';
 import { errorMessageOf, useApiResource } from '@/shared/lib/useApiResource';
 
-import type { PayslipListDto, PayslipListItemDto } from '../model/payslip-types';
+import type { PayslipListDto, PayslipListItemDto } from '@chulgeunkok/domain/payslip/model/payslip-types';
 
 /** "확인 필요 모두 보내기" 대상: 정정본이 아닌 DRAFT (정정본은 사유를 하나씩 적는다, §5.1) */
 export function bulkSendTargetOf(items: readonly PayslipListItemDto[]) {

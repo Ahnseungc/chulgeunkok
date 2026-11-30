@@ -1,10 +1,10 @@
 import type { HeadcountBand, PrismaClient, Store } from '@chulgeunkok/db';
 
-import { getStorePayPeriod, payPeriodConfigOf, toLocalDate } from '@/features/payroll/model/work-time';
+import { getStorePayPeriod, payPeriodConfigOf, toLocalDate } from '@chulgeunkok/domain/payroll/model/work-time';
 import { requireMembership } from '@/server/auth/require-membership';
 import { ApiError } from '@/server/http/api-error';
 
-import type { StoreSettingsDto } from '../model/store-settings-types';
+import type { StoreSettingsDto } from '@chulgeunkok/domain/store/model/store-settings-types';
 
 import { loadHeadcountEstimate } from './headcount-estimate-service';
 import { issueQrToken } from './qr-token';

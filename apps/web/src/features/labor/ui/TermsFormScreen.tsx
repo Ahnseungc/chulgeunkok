@@ -3,7 +3,7 @@
 import { ActionButton, Text } from '@seed-design/react';
 import { useEffect, useState } from 'react';
 
-import type { MemberDetailDto } from '@/features/staff/model/member-types';
+import type { MemberDetailDto } from '@chulgeunkok/domain/staff/model/member-types';
 import { useApiResource } from '@/shared/lib/useApiResource';
 import { PageStaggerEntrance, PageStaggerEntranceItem } from '@/shared/motion/PageStaggerEntrance';
 import InlineAlert from '@/shared/ui/InlineAlert';
@@ -11,8 +11,8 @@ import LabeledTextField from '@/shared/ui/LabeledTextField';
 import Sheet from '@/shared/ui/Sheet';
 import { TEXT_PLACEHOLDER } from '@/shared/ui/text-placeholder';
 
-import { DEDUCTION_TYPE_LABEL, type DeductionTypeValue, type LaborReviewDto } from '../model/labor-types';
-import { WEEKDAY_LABELS } from '../model/review-copy';
+import { DEDUCTION_TYPE_LABEL, type DeductionTypeValue, type LaborReviewDto } from '@chulgeunkok/domain/labor/model/labor-types';
+import { WEEKDAY_LABELS } from '@chulgeunkok/domain/labor/model/review-copy';
 
 import ReviewSheet from './ReviewSheet';
 import ScheduleEditor from './ScheduleEditor';

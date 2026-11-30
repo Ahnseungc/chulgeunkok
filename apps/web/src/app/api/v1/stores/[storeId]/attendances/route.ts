@@ -1,4 +1,4 @@
-import { AdminCreateAttendanceBody, StoreAttendanceQuery } from '@/features/attendance/schema';
+import { AdminCreateAttendanceBody, StoreAttendanceQuery } from '@chulgeunkok/domain/attendance/schema';
 import { createAttendanceByAdmin, listStoreAttendances } from '@/features/attendance/server/attendance-admin-service';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';

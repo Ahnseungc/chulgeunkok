@@ -3,9 +3,9 @@ import type { PrismaClient } from '@chulgeunkok/db';
 import { OPEN_REVIEW_STATUSES } from '@/features/labor/server/review-service';
 import { requireMembership } from '@/server/auth/require-membership';
 
-import type { AllowanceEstimate } from '../model/allowances';
-import type { PayrollMemberDto, PayrollPreviewDto } from '../model/payroll-types';
-import { payPeriodConfigOf, summarizePeriod, toLocalDate } from '../model/work-time';
+import type { AllowanceEstimate } from '@chulgeunkok/domain/payroll/model/allowances';
+import type { PayrollMemberDto, PayrollPreviewDto } from '@chulgeunkok/domain/payroll/model/payroll-types';
+import { payPeriodConfigOf, summarizePeriod, toLocalDate } from '@chulgeunkok/domain/payroll/model/work-time';
 
 import { loadPeriodWithAllowances } from './allowance-service';
 import { resolvePeriod, type PeriodAttendanceRow } from './period-attendances';

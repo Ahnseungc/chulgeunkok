@@ -1,4 +1,4 @@
-import { PlaceSearchQuery } from '@/features/store/schema';
+import { PlaceSearchQuery } from '@chulgeunkok/domain/store/schema';
 import { defineRoute } from '@/server/http/define-route';
 import { searchPlaces } from '@/server/integrations/kakao-local';
 

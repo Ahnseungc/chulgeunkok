@@ -5,8 +5,8 @@ import { AnimatePresence } from 'framer-motion';
 import { useEffect, useMemo, useState } from 'react';
 
 import PhoneVerificationPrompt from '@/features/auth/ui/PhoneVerificationPrompt';
-import type { LaborReviewDto } from '@/features/labor/model/labor-types';
-import { UNDER_FIVE_BADGE_TEXT } from '@/features/labor/model/review-copy';
+import type { LaborReviewDto } from '@chulgeunkok/domain/labor/model/labor-types';
+import { UNDER_FIVE_BADGE_TEXT } from '@chulgeunkok/domain/labor/model/review-copy';
 import ReviewSheet from '@/features/labor/ui/ReviewSheet';
 import TermsSummary from '@/features/labor/ui/TermsSummary';
 import { apiFetch } from '@/shared/lib/api-client';
@@ -16,7 +16,7 @@ import { PageStaggerEntrance, PageStaggerEntranceItem } from '@/shared/motion/Pa
 import InlineAlert, { FLOW_REVEAL_CLASS, FLOW_REVEAL_GAP_PX } from '@/shared/ui/InlineAlert';
 import Sheet from '@/shared/ui/Sheet';
 
-import type { MemberDetailDto } from '../model/member-types';
+import type { MemberDetailDto } from '@chulgeunkok/domain/staff/model/member-types';
 
 import InviteQrSheet from './InviteQrSheet';
 import MemberHistorySection from './MemberHistorySection';

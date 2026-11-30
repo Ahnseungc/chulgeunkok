@@ -4,8 +4,8 @@ import { ActionButton, Text } from '@seed-design/react';
 
 import LabeledTextField from '@/shared/ui/LabeledTextField';
 
-import type { TermsScheduleDto } from '../model/labor-types';
-import { WEEKDAY_LABELS } from '../model/review-copy';
+import type { TermsScheduleDto } from '@chulgeunkok/domain/labor/model/labor-types';
+import { WEEKDAY_LABELS } from '@chulgeunkok/domain/labor/model/review-copy';
 
 import { toggleWeekday, type TermsFormValues } from './useTermsForm';
 

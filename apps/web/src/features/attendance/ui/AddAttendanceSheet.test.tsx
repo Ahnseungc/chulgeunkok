@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import ToastProvider from '@/shared/ui/Toast';
 
-import type { AttendanceListDto } from '../model/attendance-admin-types';
+import type { AttendanceListDto } from '@chulgeunkok/domain/attendance/model/attendance-admin-types';
 
 import { toAttendanceRange } from './AddAttendanceSheet';
 import AttendancesScreen from './AttendancesScreen';

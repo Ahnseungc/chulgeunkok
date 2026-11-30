@@ -4,10 +4,10 @@ import { requireMembership } from '@/server/auth/require-membership';
 import { ApiError } from '@/server/http/api-error';
 import { isValidBusinessNumber, normalizeBusinessNumber } from '@/server/integrations/business-number';
 import { lookupBusinessStatus } from '@/server/integrations/nts-business-status';
-import { toStoreLocalDate } from '@/shared/lib/format-time';
+import { toStoreLocalDate } from '@chulgeunkok/domain/common/format-time';
 
-import type { BusinessVerificationDto, CreateStoreResultDto } from '../model/place-types';
-import type { CreateStoreInput } from '../schema';
+import type { BusinessVerificationDto, CreateStoreResultDto } from '@chulgeunkok/domain/store/model/place-types';
+import type { CreateStoreInput } from '@chulgeunkok/domain/store/schema';
 
 import { issueQrToken } from './qr-token';
 

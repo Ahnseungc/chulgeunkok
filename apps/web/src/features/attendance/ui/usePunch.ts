@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { apiFetch, ApiRequestError } from '@/shared/lib/api-client';
 import { requestAppLocation } from '@/shared/lib/app-shell';
 
-import type { AttendanceDto, PunchAction, PunchPreviewDto, PunchResultDto } from '../model/punch-types';
+import type { AttendanceDto, PunchAction, PunchPreviewDto, PunchResultDto } from '@chulgeunkok/domain/attendance/model/punch-types';
 
 import { retryPunch } from './retry-punch';
 

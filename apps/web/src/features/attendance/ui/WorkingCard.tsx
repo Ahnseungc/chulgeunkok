@@ -4,13 +4,13 @@ import { ActionButton, Text } from '@seed-design/react';
 import { useState } from 'react';
 
 import { apiFetch } from '@/shared/lib/api-client';
-import { formatClock, formatDuration } from '@/shared/lib/format-time';
+import { formatClock, formatDuration } from '@chulgeunkok/domain/common/format-time';
 import { errorMessageOf } from '@/shared/lib/useApiResource';
 import { useServerNow } from '@/shared/lib/useServerNow';
 import { useToast } from '@/shared/ui/useToast';
 
-import type { MyAttendancesDto } from '../model/my-attendance-types';
-import type { BreakResultDto } from '../model/punch-types';
+import type { MyAttendancesDto } from '@chulgeunkok/domain/attendance/model/my-attendance-types';
+import type { BreakResultDto } from '@chulgeunkok/domain/attendance/model/punch-types';
 
 interface WorkingCardProps {
   storeId: string;

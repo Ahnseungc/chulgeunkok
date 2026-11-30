@@ -1,5 +1,5 @@
 import { registerPushToken } from '@/features/push/server/push-token-service';
-import { RegisterPushTokenBody } from '@/features/push/schema';
+import { RegisterPushTokenBody } from '@chulgeunkok/domain/push/schema';
 import { db } from '@/server/db';
 import { ApiError } from '@/server/http/api-error';
 import { defineRoute } from '@/server/http/define-route';

@@ -1,4 +1,4 @@
-import { PayslipListQuery } from '@/features/payslip/schema';
+import { PayslipListQuery } from '@chulgeunkok/domain/payslip/schema';
 import { listStorePayslips } from '@/features/payslip/server/payslip-query-service';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';

@@ -1,4 +1,4 @@
-import { UpdatePayslipLineBody } from '@/features/payslip/schema';
+import { UpdatePayslipLineBody } from '@chulgeunkok/domain/payslip/schema';
 import { deletePayslipLine, upsertPayslipLine } from '@/features/payslip/server/payslip-edit-service';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';

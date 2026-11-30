@@ -1,4 +1,4 @@
-import { LaborReviewListQuery } from '@/features/labor/schema';
+import { LaborReviewListQuery } from '@chulgeunkok/domain/labor/schema';
 import { listStoreReviews } from '@/features/labor/server/review-service';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';

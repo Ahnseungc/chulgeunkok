@@ -1,9 +1,9 @@
 import type { PrismaClient } from '@chulgeunkok/db';
 
 import { findHeadcountBand } from '@/features/labor/server/labor-context';
-import { addDays, localMidnight, toLocalDate } from '@/features/payroll/model/work-time';
+import { addDays, localMidnight, toLocalDate } from '@chulgeunkok/domain/payroll/model/work-time';
 
-import { estimateHeadcount, headcountMismatch, type HeadcountEstimate, type HeadcountMismatch } from '../model/headcount-estimate';
+import { estimateHeadcount, headcountMismatch, type HeadcountEstimate, type HeadcountMismatch } from '@chulgeunkok/domain/store/model/headcount-estimate';
 
 export interface MonthlyHeadcountEstimate extends HeadcountEstimate {
   month: string;

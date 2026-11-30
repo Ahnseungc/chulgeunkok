@@ -3,11 +3,11 @@
 import { ActionButton, Snackbar, Text } from '@seed-design/react';
 import { type Ref, useEffect, useRef, useState } from 'react';
 
-import { PHONE_VERIFICATION_REQUIRED } from '@/features/auth/model/after-login';
+import { PHONE_VERIFICATION_REQUIRED } from '@chulgeunkok/domain/auth/model/after-login';
 import PhoneVerificationPrompt from '@/features/auth/ui/PhoneVerificationPrompt';
-import { DEDUCTION_TYPE_LABEL, type DeductionTypeValue } from '@/features/labor/model/labor-types';
-import { formatWon as won } from '@/features/payroll/model/payroll-types';
-import { formatDuration, formatLocalDate, formatPeriodRange, toStoreLocalDate } from '@/shared/lib/format-time';
+import { DEDUCTION_TYPE_LABEL, type DeductionTypeValue } from '@chulgeunkok/domain/labor/model/labor-types';
+import { formatWon as won } from '@chulgeunkok/domain/payroll/model/payroll-types';
+import { formatDuration, formatLocalDate, formatPeriodRange, toStoreLocalDate } from '@chulgeunkok/domain/common/format-time';
 import { PageStaggerEntrance, PageStaggerEntranceItem } from '@/shared/motion/PageStaggerEntrance';
 import { AppLink } from '@/shared/ui/AppLink';
 import InlineAlert from '@/shared/ui/InlineAlert';
@@ -17,7 +17,7 @@ import Sheet from '@/shared/ui/Sheet';
 import { TEXT_PLACEHOLDER } from '@/shared/ui/text-placeholder';
 import { useToast } from '@/shared/ui/useToast';
 
-import type { PayslipDetailDto } from '../model/payslip-types';
+import type { PayslipDetailDto } from '@chulgeunkok/domain/payslip/model/payslip-types';
 
 import LineEditSheet, { type LineEditTarget } from './LineEditSheet';
 import { payslipChipOf, UNRESOLVED_WARNING } from './payslip-labels';

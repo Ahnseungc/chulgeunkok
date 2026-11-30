@@ -8,7 +8,7 @@ import { TextEntrance } from '@/shared/motion/TextEntrance';
 import InlineAlert from '@/shared/ui/InlineAlert';
 import LabeledTextField from '@/shared/ui/LabeledTextField';
 
-import { DEFAULT_AFTER_LOGIN_PATH } from '../model/after-login';
+import { DEFAULT_AFTER_LOGIN_PATH } from '@chulgeunkok/domain/auth/model/after-login';
 
 import { useOwnerLogin, type OwnerLoginStep } from './useOwnerLogin';
 

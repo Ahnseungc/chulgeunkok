@@ -1,4 +1,4 @@
-import { UpdateLaborReviewBody } from '@/features/labor/schema';
+import { UpdateLaborReviewBody } from '@chulgeunkok/domain/labor/schema';
 import { updateReview } from '@/features/labor/server/review-service';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';

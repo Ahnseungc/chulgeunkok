@@ -4,7 +4,7 @@ import { ActionButton, Text } from '@seed-design/react';
 
 import InlineAlert from '@/shared/ui/InlineAlert';
 
-import type { AssignableRole, MemberPermission } from '../model/member-types';
+import type { AssignableRole, MemberPermission } from '@chulgeunkok/domain/staff/model/member-types';
 
 import { PERMISSION_LABEL, ROLE_LABEL } from './member-labels';
 import { PERMISSION_ORDER, useMemberRole } from './useMemberRole';

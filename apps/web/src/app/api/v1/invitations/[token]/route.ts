@@ -1,4 +1,4 @@
-import { InvitationToken } from '@/features/staff/schema';
+import { InvitationToken } from '@chulgeunkok/domain/staff/schema';
 import { getInvitationInfo } from '@/features/staff/server/invitation-service';
 import { findSessionUserId } from '@/server/auth/session';
 import { db } from '@/server/db';

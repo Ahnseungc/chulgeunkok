@@ -8,7 +8,7 @@ import { SuccessEntrance, SuccessEntranceItem, SuccessEntranceMark } from '@/sha
 import InlineAlert from '@/shared/ui/InlineAlert';
 import KokMark from '@/shared/ui/KokMark';
 
-import type { InvitationInfoDto } from '../model/invitation-types';
+import type { InvitationInfoDto } from '@chulgeunkok/domain/staff/model/invitation-types';
 
 import { useInvite, type InviteState } from './useInvite';
 

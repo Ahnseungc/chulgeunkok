@@ -6,7 +6,7 @@ import { useCallback, useState } from 'react';
 import { apiFetch, ApiRequestError } from '@/shared/lib/api-client';
 import { notifyDeviceRegistered } from '@/shared/lib/app-shell';
 
-import type { SendOtpResultDto, VerifyOtpResultDto } from '../model/me-types';
+import type { SendOtpResultDto, VerifyOtpResultDto } from '@chulgeunkok/domain/auth/model/me-types';
 
 const NETWORK_ERROR_MESSAGE = '연결이 불안정해요. 잠시 후 다시 시도해 주세요.';
 

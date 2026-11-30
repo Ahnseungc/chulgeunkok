@@ -1,8 +1,8 @@
 import { ActionButton, Text } from '@seed-design/react';
 
-import { formatWon as won } from '@/features/payroll/model/payroll-types';
+import { formatWon as won } from '@chulgeunkok/domain/payroll/model/payroll-types';
 
-import type { PayslipDetailDto, PayslipLineDto } from '../model/payslip-types';
+import type { PayslipDetailDto, PayslipLineDto } from '@chulgeunkok/domain/payslip/model/payslip-types';
 
 import { LINE_KIND_LABEL } from './payslip-labels';
 

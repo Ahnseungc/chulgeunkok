@@ -3,7 +3,7 @@
 import { Text } from '@seed-design/react';
 import { type MouseEvent, useState } from 'react';
 
-import { type DevScreen, DEV_USERS, devLoginUrl } from '../model/dev-screens';
+import { type DevScreen, DEV_USERS, devLoginUrl } from '@chulgeunkok/domain/dev/model/dev-screens';
 
 interface DevScreenLinkProps {
   screen: DevScreen;

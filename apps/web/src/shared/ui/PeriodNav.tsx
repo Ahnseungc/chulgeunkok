@@ -2,8 +2,8 @@
 
 import { ActionButton, Text } from '@seed-design/react';
 
-import type { PeriodWithNav } from '@/features/payroll/model/work-time';
-import { formatPeriodRange } from '@/shared/lib/format-time';
+import type { PeriodWithNav } from '@chulgeunkok/domain/payroll/model/work-time';
+import { formatPeriodRange } from '@chulgeunkok/domain/common/format-time';
 
 import { TEXT_PLACEHOLDER } from './text-placeholder';
 

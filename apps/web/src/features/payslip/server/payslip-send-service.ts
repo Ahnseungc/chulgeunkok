@@ -9,7 +9,7 @@ import { requireMembership } from '@/server/auth/require-membership';
 import { ApiError } from '@/server/http/api-error';
 import { getPushSender, type PushSender } from '@/server/integrations/push';
 
-import { totalsOf } from '../model/payslip-calc';
+import { totalsOf } from '@chulgeunkok/domain/payslip/model/payslip-calc';
 
 import { notifyPayslipsSent } from './payslip-push';
 import { employeeNumberOf, lockPayslip, toLineDraft } from './payslip-sync-service';

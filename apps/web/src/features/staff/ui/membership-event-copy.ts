@@ -1,4 +1,4 @@
-import type { MemberPermission, MembershipEventDto } from '../model/member-types';
+import type { MemberPermission, MembershipEventDto } from '@chulgeunkok/domain/staff/model/member-types';
 
 import { PERMISSION_LABEL, ROLE_LABEL } from './member-labels';
 

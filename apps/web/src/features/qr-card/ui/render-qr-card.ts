@@ -6,7 +6,7 @@
 
 import QRCode from 'qrcode';
 
-import { QR_CARD_COLORS, QR_CARD_WHITE_BOX, QR_CODE_DARK, type QrCardColor } from '../model/qr-card-colors';
+import { QR_CARD_COLORS, QR_CARD_WHITE_BOX, QR_CODE_DARK, type QrCardColor } from '@chulgeunkok/domain/qr-card/model/qr-card-colors';
 import {
   fitLogo,
   planQrCardLayout,
@@ -17,8 +17,8 @@ import {
   type QrCardBadgeBox,
   type QrCardBox,
   type QrCardTextBox,
-} from '../model/qr-card-layout';
-import type { QrCardColorKey, QrCardDesignDto } from '../model/qr-card-types';
+} from '@chulgeunkok/domain/qr-card/model/qr-card-layout';
+import type { QrCardColorKey, QrCardDesignDto } from '@chulgeunkok/domain/qr-card/model/qr-card-types';
 
 /** 앱 기본 폰트 (apps/web/src/app/globals.css) */
 const FONT_FAMILY = "'Pretendard Variable', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif";

@@ -1,4 +1,4 @@
-import { toLocalDate } from '@/features/payroll/model/work-time';
+import { toLocalDate } from '@chulgeunkok/domain/payroll/model/work-time';
 
 /** 근무일로부터 이 기간이 지나면 근태를 요청·추가할 수 없다 (docs/specs/attendance §7.1·§7.5) */
 export const CORRECTION_WINDOW_DAYS = 35;

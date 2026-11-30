@@ -1,5 +1,5 @@
 import { getMyAttendances } from '@/features/attendance/server/my-attendance-service';
-import { MyPayrollQuery } from '@/features/payroll/schema';
+import { MyPayrollQuery } from '@chulgeunkok/domain/payroll/schema';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';
 

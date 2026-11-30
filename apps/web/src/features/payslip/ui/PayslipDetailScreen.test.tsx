@@ -4,10 +4,10 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ERROR_CODES } from '@/server/http/error-codes';
+import { ERROR_CODES } from '@chulgeunkok/domain/error-codes';
 import ToastProvider from '@/shared/ui/Toast';
 
-import type { PayslipDetailDto, PayslipLineDto } from '../model/payslip-types';
+import type { PayslipDetailDto, PayslipLineDto } from '@chulgeunkok/domain/payslip/model/payslip-types';
 
 import { SEND_BLOCK_MESSAGE } from './payslip-labels';
 import PayslipDetailScreen from './PayslipDetailScreen';

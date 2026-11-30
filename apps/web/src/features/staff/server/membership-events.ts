@@ -3,7 +3,7 @@ import type { DbClient, Membership, MembershipEventType, Prisma, PrismaClient } 
 import { requireMembership } from '@/server/auth/require-membership';
 import { ApiError } from '@/server/http/api-error';
 
-import type { MembershipEventDto } from '../model/member-types';
+import type { MembershipEventDto } from '@chulgeunkok/domain/staff/model/member-types';
 
 /** 이력에 남기는 Membership 값. docs/specs/staff §4.3 */
 export type MembershipState = Pick<Membership, 'role' | 'permissions' | 'status'>;

@@ -4,16 +4,16 @@ import { ActionButton, Text } from '@seed-design/react';
 import { useRef, useState } from 'react';
 
 import { apiFetch } from '@/shared/lib/api-client';
-import { toStoreLocalDate } from '@/shared/lib/format-time';
+import { toStoreLocalDate } from '@chulgeunkok/domain/common/format-time';
 import { errorMessageOf } from '@/shared/lib/useApiResource';
 import InlineAlert from '@/shared/ui/InlineAlert';
 import LabeledTextField from '@/shared/ui/LabeledTextField';
 import Sheet from '@/shared/ui/Sheet';
 import { useToast } from '@/shared/ui/useToast';
 
-import type { AttendanceDetailDto } from '../model/attendance-admin-types';
-import { type BreakDraft, isSameBreaks, resolveBreakDrafts, type ShiftRange, toBreakDrafts } from '../model/break-draft';
-import { MAX_BREAKS_PER_ATTENDANCE } from '../schema';
+import type { AttendanceDetailDto } from '@chulgeunkok/domain/attendance/model/attendance-admin-types';
+import { type BreakDraft, isSameBreaks, resolveBreakDrafts, type ShiftRange, toBreakDrafts } from '@chulgeunkok/domain/attendance/model/break-draft';
+import { MAX_BREAKS_PER_ATTENDANCE } from '@chulgeunkok/domain/attendance/schema';
 
 /** 서버 스키마(features/attendance/schema.ts Reason)와 같은 길이 */
 const REASON_MAX_LENGTH = 200;

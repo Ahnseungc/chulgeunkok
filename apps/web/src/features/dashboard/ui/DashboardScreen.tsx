@@ -3,14 +3,14 @@
 import { ActionButton, Text } from '@seed-design/react';
 
 import PhoneVerificationPrompt from '@/features/auth/ui/PhoneVerificationPrompt';
-import { formatClock, formatDuration, formatPeriodRange } from '@/shared/lib/format-time';
+import { formatClock, formatDuration, formatPeriodRange } from '@chulgeunkok/domain/common/format-time';
 import { usePolling, useApiResource } from '@/shared/lib/useApiResource';
 import { useServerNow } from '@/shared/lib/useServerNow';
 import { PageStaggerEntrance, PageStaggerEntranceItem } from '@/shared/motion/PageStaggerEntrance';
 import { SmoothCountUpNumber } from '@/shared/motion/SmoothCountUpNumber';
 import { useIntroCountUp } from '@/shared/motion/useIntroCountUp';
 
-import type { DashboardDto } from '../model/dashboard-types';
+import type { DashboardDto } from '@chulgeunkok/domain/dashboard/model/dashboard-types';
 
 import TodoCards from './TodoCards';
 import { AppLink } from '@/shared/ui/AppLink';

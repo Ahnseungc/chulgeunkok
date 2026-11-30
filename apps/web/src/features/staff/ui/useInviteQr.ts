@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { apiFetch } from '@/shared/lib/api-client';
 import { errorMessageOf } from '@/shared/lib/useApiResource';
 
-import type { CreateInvitationResultDto } from '../model/invitation-types';
+import type { CreateInvitationResultDto } from '@chulgeunkok/domain/staff/model/invitation-types';
 
 const COUNTDOWN_TICK_MS = 1000;
 

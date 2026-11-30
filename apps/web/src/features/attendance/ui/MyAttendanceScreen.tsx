@@ -3,9 +3,9 @@
 import { ActionButton, Text } from '@seed-design/react';
 import { useState } from 'react';
 
-import { hasRecordedBreaks } from '@/features/payroll/model/recorded-breaks';
+import { hasRecordedBreaks } from '@chulgeunkok/domain/payroll/model/recorded-breaks';
 import { apiFetch } from '@/shared/lib/api-client';
-import { formatClock, formatDuration, formatLocalDate, fromLocalDateTimeInput, toLocalDateTimeInput } from '@/shared/lib/format-time';
+import { formatClock, formatDuration, formatLocalDate, fromLocalDateTimeInput, toLocalDateTimeInput } from '@chulgeunkok/domain/common/format-time';
 import { errorMessageOf, useApiResource } from '@/shared/lib/useApiResource';
 import { PageStaggerEntrance, PageStaggerEntranceItem } from '@/shared/motion/PageStaggerEntrance';
 import InlineAlert from '@/shared/ui/InlineAlert';
@@ -13,8 +13,8 @@ import LabeledTextField from '@/shared/ui/LabeledTextField';
 import ScreenHeader from '@/shared/ui/ScreenHeader';
 import { TEXT_PLACEHOLDER } from '@/shared/ui/text-placeholder';
 
-import type { AttendanceDetailDto } from '../model/attendance-admin-types';
-import { DEFAULT_BREAK_WAIVED_REASON } from '../model/my-attendance-types';
+import type { AttendanceDetailDto } from '@chulgeunkok/domain/attendance/model/attendance-admin-types';
+import { DEFAULT_BREAK_WAIVED_REASON } from '@chulgeunkok/domain/attendance/model/my-attendance-types';
 
 import { AttendanceBadges } from './AttendancesScreen';
 import { CORRECTION_STATUS_LABEL, CORRECTION_TYPE_LABEL } from './correction-labels';

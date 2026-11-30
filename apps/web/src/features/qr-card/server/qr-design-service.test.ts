@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createStore } from '@/features/store/server/store-service';
 import { ApiError } from '@/server/http/api-error';
 
-import { QR_CARD_DEFAULT_MESSAGE } from '../model/qr-card-types';
+import { QR_CARD_DEFAULT_MESSAGE } from '@chulgeunkok/domain/qr-card/model/qr-card-types';
 
 import { defaultQrCardTitle, deleteQrLogo, getQrDesign, getQrLogo, saveQrDesign, saveQrLogo } from './qr-design-service';
 

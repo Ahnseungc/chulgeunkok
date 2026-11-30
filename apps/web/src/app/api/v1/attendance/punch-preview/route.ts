@@ -1,4 +1,4 @@
-import { PunchPreviewQuery } from '@/features/attendance/schema';
+import { PunchPreviewQuery } from '@chulgeunkok/domain/attendance/schema';
 import { getPunchPreview } from '@/features/attendance/server/punch-service';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';

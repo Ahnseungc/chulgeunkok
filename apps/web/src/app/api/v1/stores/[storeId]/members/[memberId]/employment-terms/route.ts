@@ -1,4 +1,4 @@
-import { CreateTermsBody } from '@/features/labor/schema';
+import { CreateTermsBody } from '@chulgeunkok/domain/labor/schema';
 import { createEmploymentTerms, listTermsHistory } from '@/features/labor/server/terms-service';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';

@@ -1,4 +1,4 @@
-import type { MemberPermission, MemberRole } from '../model/member-types';
+import type { MemberPermission, MemberRole } from '@chulgeunkok/domain/staff/model/member-types';
 
 export const ROLE_LABEL = {
   OWNER: '사장님',

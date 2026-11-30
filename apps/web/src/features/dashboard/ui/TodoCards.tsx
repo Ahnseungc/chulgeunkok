@@ -1,6 +1,6 @@
 import { Text } from '@seed-design/react';
 
-import type { DashboardDto } from '../model/dashboard-types';
+import type { DashboardDto } from '@chulgeunkok/domain/dashboard/model/dashboard-types';
 import { AppLink } from '@/shared/ui/AppLink';
 
 const HEADCOUNT_MISMATCH_DESCRIPTION = {

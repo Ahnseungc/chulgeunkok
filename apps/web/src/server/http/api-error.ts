@@ -1,4 +1,4 @@
-import { ERROR_CODES, type ErrorCode } from './error-codes';
+import { ERROR_CODES, type ErrorCode } from '@chulgeunkok/domain/error-codes';
 
 /** 라우트 핸들러에서 throw 하면 `defineRoute`가 공통 포맷 응답으로 바꾼다. */
 export class ApiError extends Error {

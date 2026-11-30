@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
-import type { MeDto } from '@/features/auth/model/me-types';
+import type { MeDto } from '@chulgeunkok/domain/auth/model/me-types';
 import { apiFetch, ApiRequestError } from '@/shared/lib/api-client';
 import { CardStaggerList } from '@/shared/motion/CardStaggerList';
 import InlineAlert from '@/shared/ui/InlineAlert';

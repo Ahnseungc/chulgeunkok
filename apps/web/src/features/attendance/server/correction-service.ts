@@ -1,11 +1,11 @@
 import { Prisma, type Attendance, type PrismaClient } from '@chulgeunkok/db';
 
 import { evaluateAttendanceReviewsSafely } from '@/features/labor/server/work-record-review-service';
-import { hasRecordedBreaks } from '@/features/payroll/model/recorded-breaks';
+import { hasRecordedBreaks } from '@chulgeunkok/domain/payroll/model/recorded-breaks';
 import { requireMembership } from '@/server/auth/require-membership';
 import { ApiError } from '@/server/http/api-error';
 
-import type { CorrectionDto, CorrectionStatus } from '../model/attendance-admin-types';
+import type { CorrectionDto, CorrectionStatus } from '@chulgeunkok/domain/attendance/model/attendance-admin-types';
 
 import { applyAttendanceChange, type AdminAttendanceChange } from './attendance-admin-service';
 import { toCorrectionDto } from './correction-dto';

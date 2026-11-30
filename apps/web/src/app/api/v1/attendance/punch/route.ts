@@ -1,9 +1,9 @@
-import { PunchBody } from '@/features/attendance/schema';
+import { PunchBody } from '@chulgeunkok/domain/attendance/schema';
 import { punch } from '@/features/attendance/server/punch-service';
 import { db } from '@/server/db';
 import { ApiError } from '@/server/http/api-error';
 import { defineRoute } from '@/server/http/define-route';
-import { IdempotencyKey } from '@/shared/schema/common';
+import { IdempotencyKey } from '@chulgeunkok/domain/common/schema';
 
 /** POST /api/v1/attendance/punch — docs/specs/attendance/README.md §3.3 */
 export const POST = defineRoute({ body: PunchBody }, async ({ req, body, userId }) => {

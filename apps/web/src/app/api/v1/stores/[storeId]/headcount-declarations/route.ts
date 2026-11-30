@@ -1,4 +1,4 @@
-import { DeclareHeadcountBody } from '@/features/store/schema';
+import { DeclareHeadcountBody } from '@chulgeunkok/domain/store/schema';
 import { declareHeadcount, getStoreSettings } from '@/features/store/server/store-settings-service';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';

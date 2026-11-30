@@ -6,7 +6,7 @@ import { useRef, type ChangeEvent } from 'react';
 import InlineAlert from '@/shared/ui/InlineAlert';
 import LabeledTextField from '@/shared/ui/LabeledTextField';
 
-import { QR_CARD_COLORS } from '../model/qr-card-colors';
+import { QR_CARD_COLORS } from '@chulgeunkok/domain/qr-card/model/qr-card-colors';
 import {
   QR_CARD_COLOR_KEYS,
   QR_CARD_LAYOUTS,
@@ -14,7 +14,7 @@ import {
   QR_CARD_TITLE_MAX,
   type QrCardDesignDto,
   type QrCardLayoutKey,
-} from '../model/qr-card-types';
+} from '@chulgeunkok/domain/qr-card/model/qr-card-types';
 
 import { QR_LOGO_ACCEPT } from './qr-card-files';
 import type { QrCardDesignPatch } from './useQrCard';

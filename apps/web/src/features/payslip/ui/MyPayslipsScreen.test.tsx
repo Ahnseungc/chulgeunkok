@@ -4,7 +4,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { MyPayslipListItemDto, PayslipDetailDto } from '../model/payslip-types';
+import type { MyPayslipListItemDto, PayslipDetailDto } from '@chulgeunkok/domain/payslip/model/payslip-types';
 
 import MyPayslipDetailScreen from './MyPayslipDetailScreen';
 import MyPayslipsScreen from './MyPayslipsScreen';

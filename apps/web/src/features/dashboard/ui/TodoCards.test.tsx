@@ -4,7 +4,7 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { DashboardDto } from '../model/dashboard-types';
+import type { DashboardDto } from '@chulgeunkok/domain/dashboard/model/dashboard-types';
 
 import TodoCards from './TodoCards';
 

@@ -1,7 +1,7 @@
 import { Text } from '@seed-design/react';
 import { notFound } from 'next/navigation';
 
-import { DEV_SCREEN_GROUPS } from '@/features/dev/model/dev-screens';
+import { DEV_SCREEN_GROUPS } from '@chulgeunkok/domain/dev/model/dev-screens';
 import DevScreenLink from '@/features/dev/ui/DevScreenLink';
 
 /**

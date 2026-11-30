@@ -19,7 +19,7 @@ import {
   type PayPeriodConfig,
   type PeriodWithNav,
   type WorkSegment,
-} from '../model/work-time';
+} from '@chulgeunkok/domain/payroll/model/work-time';
 
 /** 기간 시작 직전에 출근해 자정을 넘긴 근무도 포함하려고 하루 앞부터 읽는다 */
 const DAY_MS = 24 * 60 * 60 * 1000;

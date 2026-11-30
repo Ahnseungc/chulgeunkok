@@ -1,4 +1,4 @@
-import { AdminReplaceBreaksBody } from '@/features/attendance/schema';
+import { AdminReplaceBreaksBody } from '@chulgeunkok/domain/attendance/schema';
 import { replaceBreaksByAdmin } from '@/features/attendance/server/break-edit-service';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';

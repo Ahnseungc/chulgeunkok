@@ -1,6 +1,6 @@
 import { Text } from '@seed-design/react';
 
-import type { StoreSettingsDto } from '../model/store-settings-types';
+import type { StoreSettingsDto } from '@chulgeunkok/domain/store/model/store-settings-types';
 
 interface HeadcountEstimateNoteProps {
   estimate: NonNullable<StoreSettingsDto['headcountEstimate']>;

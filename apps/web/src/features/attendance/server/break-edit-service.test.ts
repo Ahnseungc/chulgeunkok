@@ -2,7 +2,7 @@ import type { PrismaClient } from '@chulgeunkok/db';
 import { createTestDb } from '@chulgeunkok/db/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { AdminReplaceBreaksBody } from '../schema';
+import { AdminReplaceBreaksBody } from '@chulgeunkok/domain/attendance/schema';
 
 import { replaceBreaksByAdmin } from './break-edit-service';
 

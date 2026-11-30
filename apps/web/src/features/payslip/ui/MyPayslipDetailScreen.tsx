@@ -4,14 +4,14 @@ import { Text } from '@seed-design/react';
 import { useEffect, useRef } from 'react';
 
 import { apiFetch } from '@/shared/lib/api-client';
-import { formatPeriodRange } from '@/shared/lib/format-time';
+import { formatPeriodRange } from '@chulgeunkok/domain/common/format-time';
 import { useApiResource } from '@/shared/lib/useApiResource';
 import { PageStaggerEntrance, PageStaggerEntranceItem } from '@/shared/motion/PageStaggerEntrance';
 import InlineAlert from '@/shared/ui/InlineAlert';
 import ScreenHeader from '@/shared/ui/ScreenHeader';
 import { TEXT_PLACEHOLDER } from '@/shared/ui/text-placeholder';
 
-import type { PayslipDetailDto } from '../model/payslip-types';
+import type { PayslipDetailDto } from '@chulgeunkok/domain/payslip/model/payslip-types';
 
 import { WorkSummary } from './PayslipDetailScreen';
 import PayslipTable from './PayslipTable';

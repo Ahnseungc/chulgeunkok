@@ -1,4 +1,4 @@
-import { MyAttendanceQuery } from '@/features/attendance/schema';
+import { MyAttendanceQuery } from '@chulgeunkok/domain/attendance/schema';
 import { getMyAttendances } from '@/features/attendance/server/my-attendance-service';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';

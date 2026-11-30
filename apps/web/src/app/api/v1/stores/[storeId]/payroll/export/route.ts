@@ -1,5 +1,5 @@
-import { payrollCsvFileName } from '@/features/payroll/model/payroll-csv';
-import { PayrollExportQuery } from '@/features/payroll/schema';
+import { payrollCsvFileName } from '@chulgeunkok/domain/payroll/model/payroll-csv';
+import { PayrollExportQuery } from '@chulgeunkok/domain/payroll/schema';
 import { buildDetailCsv, buildSummaryCsv } from '@/features/payroll/server/payroll-export';
 import { loadPayroll } from '@/features/payroll/server/payroll-service';
 import { db } from '@/server/db';

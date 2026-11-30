@@ -5,10 +5,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 
-import type { MeDto } from '@/features/auth/model/me-types';
-import { PAYROLL_DISCLAIMER, formatAllowanceBreakdown, formatWon } from '@/features/payroll/model/payroll-types';
+import type { MeDto } from '@chulgeunkok/domain/auth/model/me-types';
+import { PAYROLL_DISCLAIMER, formatAllowanceBreakdown, formatWon } from '@chulgeunkok/domain/payroll/model/payroll-types';
 import { postToApp, useIsInApp } from '@/shared/lib/app-shell';
-import { formatClock, formatDuration, formatLocalDate, formatPeriodRange } from '@/shared/lib/format-time';
+import { formatClock, formatDuration, formatLocalDate, formatPeriodRange } from '@chulgeunkok/domain/common/format-time';
 import { useApiResource } from '@/shared/lib/useApiResource';
 import { CardStaggerList } from '@/shared/motion/CardStaggerList';
 import { PageStaggerEntrance, PageStaggerEntranceItem } from '@/shared/motion/PageStaggerEntrance';
@@ -18,9 +18,9 @@ import InlineAlert from '@/shared/ui/InlineAlert';
 import PeriodNav from '@/shared/ui/PeriodNav';
 import { TEXT_PLACEHOLDER } from '@/shared/ui/text-placeholder';
 
-import type { MyPayslipListItemDto } from '@/features/payslip/model/payslip-types';
+import type { MyPayslipListItemDto } from '@chulgeunkok/domain/payslip/model/payslip-types';
 
-import type { MyAttendancesDto } from '../model/my-attendance-types';
+import type { MyAttendancesDto } from '@chulgeunkok/domain/attendance/model/my-attendance-types';
 
 import { AttendanceBadges } from './AttendancesScreen';
 import { CORRECTION_TYPE_LABEL } from './correction-labels';

@@ -2,7 +2,7 @@ import type { PrismaClient } from '@chulgeunkok/db';
 import { createTestDb } from '@chulgeunkok/db/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import type { CreateTermsInput } from '../schema';
+import type { CreateTermsInput } from '@chulgeunkok/domain/labor/schema';
 
 import { listStoreReviews, updateReview } from './review-service';
 import { createEmploymentTerms, listTermsHistory } from './terms-service';

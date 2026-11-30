@@ -7,7 +7,7 @@ import { useState } from 'react';
 import { useApiResource } from '@/shared/lib/useApiResource';
 import { CardStaggerList } from '@/shared/motion/CardStaggerList';
 
-import type { MemberSummaryDto } from '../model/member-types';
+import type { MemberSummaryDto } from '@chulgeunkok/domain/staff/model/member-types';
 
 import InviteQrSheet from './InviteQrSheet';
 import { ROLE_LABEL } from './member-labels';

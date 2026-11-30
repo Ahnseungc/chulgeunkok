@@ -5,7 +5,7 @@
 
 import type { DbClient, Payslip } from '@chulgeunkok/db';
 
-import { formatWon } from '@/features/payroll/model/payroll-types';
+import { formatWon } from '@chulgeunkok/domain/payroll/model/payroll-types';
 import type { PushMessage, PushSender } from '@/server/integrations/push';
 import { notifyDevices } from '@/server/integrations/push-devices';
 

@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
-import { RedeemHandoffBody } from '@/features/auth/schema';
+import { RedeemHandoffBody } from '@chulgeunkok/domain/auth/schema';
 import { setDeviceCookie } from '@/features/auth/server/device';
 import { redeemHandoffCode, safeRestorePath } from '@/features/auth/server/handoff-service';
 import { db } from '@/server/db';

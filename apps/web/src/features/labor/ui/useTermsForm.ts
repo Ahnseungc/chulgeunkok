@@ -3,10 +3,10 @@
 import { useCallback, useState } from 'react';
 
 import { apiFetch, ApiRequestError } from '@/shared/lib/api-client';
-import { toStoreLocalDate } from '@/shared/lib/format-time';
+import { toStoreLocalDate } from '@chulgeunkok/domain/common/format-time';
 import { errorMessageOf } from '@/shared/lib/useApiResource';
 
-import type { CreateTermsResultDto, DeductionTypeValue, TermsDto, TermsScheduleDto } from '../model/labor-types';
+import type { CreateTermsResultDto, DeductionTypeValue, TermsDto, TermsScheduleDto } from '@chulgeunkok/domain/labor/model/labor-types';
 
 const DEFAULT_SCHEDULE: Omit<TermsScheduleDto, 'weekday'> = { startTime: '09:00', endTime: '18:00', breakMinutes: 60 };
 

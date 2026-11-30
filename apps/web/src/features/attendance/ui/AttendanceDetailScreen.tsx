@@ -3,7 +3,7 @@
 import { ActionButton, Text } from '@seed-design/react';
 import { useEffect, useState } from 'react';
 
-import { countedBreaks, hasRecordedBreaks } from '@/features/payroll/model/recorded-breaks';
+import { countedBreaks, hasRecordedBreaks } from '@chulgeunkok/domain/payroll/model/recorded-breaks';
 import { apiFetch } from '@/shared/lib/api-client';
 import {
   formatClock,
@@ -11,7 +11,7 @@ import {
   formatLocalDate,
   fromLocalDateTimeInput,
   toLocalDateTimeInput,
-} from '@/shared/lib/format-time';
+} from '@chulgeunkok/domain/common/format-time';
 import { errorMessageOf, useApiResource } from '@/shared/lib/useApiResource';
 import { PageStaggerEntrance, PageStaggerEntranceItem } from '@/shared/motion/PageStaggerEntrance';
 import InlineAlert from '@/shared/ui/InlineAlert';
@@ -23,7 +23,7 @@ import type {
   AttendanceRevisionDto,
   AttendanceSnapshot,
   BreakSnapshot,
-} from '../model/attendance-admin-types';
+} from '@chulgeunkok/domain/attendance/model/attendance-admin-types';
 
 import { AttendanceBadges } from './AttendancesScreen';
 import BreakEditSheet from './BreakEditSheet';

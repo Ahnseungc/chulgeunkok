@@ -3,12 +3,12 @@
 import { ActionButton, Text } from '@seed-design/react';
 import { useEffect, useState } from 'react';
 
-import { formatWon as won } from '@/features/payroll/model/payroll-types';
+import { formatWon as won } from '@chulgeunkok/domain/payroll/model/payroll-types';
 import InlineAlert from '@/shared/ui/InlineAlert';
 import LabeledTextField from '@/shared/ui/LabeledTextField';
 import Sheet from '@/shared/ui/Sheet';
 
-import { CUSTOM_CODE, type PayslipLineDto } from '../model/payslip-types';
+import { CUSTOM_CODE, type PayslipLineDto } from '@chulgeunkok/domain/payslip/model/payslip-types';
 
 import { LINE_KIND_LABEL } from './payslip-labels';
 import type { NewLineValues } from './usePayslipDetail';

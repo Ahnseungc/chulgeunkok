@@ -2,7 +2,7 @@ import type { AttendanceBreak, DbClient, Prisma, PrismaClient } from '@chulgeunk
 
 import { ApiError } from '@/server/http/api-error';
 
-import type { AttendanceBreakDto, BreakResultDto } from '../model/punch-types';
+import type { AttendanceBreakDto, BreakResultDto } from '@chulgeunkok/domain/attendance/model/punch-types';
 
 import { findActiveMembership, findOpenAttendance, lockMembership } from './punch-context';
 

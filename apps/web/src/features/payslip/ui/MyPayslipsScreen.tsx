@@ -4,13 +4,13 @@ import { ActionButton, Text } from '@seed-design/react';
 import Link from 'next/link';
 import { useState } from 'react';
 
-import { formatWon as won } from '@/features/payroll/model/payroll-types';
-import { formatPeriodRange } from '@/shared/lib/format-time';
+import { formatWon as won } from '@chulgeunkok/domain/payroll/model/payroll-types';
+import { formatPeriodRange } from '@chulgeunkok/domain/common/format-time';
 import { CardStaggerList } from '@/shared/motion/CardStaggerList';
 import InlineAlert from '@/shared/ui/InlineAlert';
 import ScreenHeader from '@/shared/ui/ScreenHeader';
 
-import type { MyPayslipListItemDto } from '../model/payslip-types';
+import type { MyPayslipListItemDto } from '@chulgeunkok/domain/payslip/model/payslip-types';
 
 import { useMyPayslips } from './useMyPayslips';
 

@@ -7,7 +7,7 @@ import { apiFetch } from '@/shared/lib/api-client';
 import { errorMessageOf } from '@/shared/lib/useApiResource';
 import Sheet from '@/shared/ui/Sheet';
 
-import { REVIEW_DISCLAIMER, type LaborReviewDto } from '../model/labor-types';
+import { REVIEW_DISCLAIMER, type LaborReviewDto } from '@chulgeunkok/domain/labor/model/labor-types';
 
 /** 한 시트에 보여 주는 안내 수. 나머지는 "외 n건" (docs/specs/labor §6.2) */
 const MAX_VISIBLE_REVIEWS = 3;

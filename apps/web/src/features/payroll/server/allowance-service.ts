@@ -1,10 +1,10 @@
 import type { HeadcountBand, PrismaClient } from '@chulgeunkok/db';
 
-import { weekStartOf } from '@/features/labor/model/work-record-rules';
+import { weekStartOf } from '@chulgeunkok/domain/labor/model/work-record-rules';
 
-import { estimateAllowances, type AllowanceEstimate, type AllowanceTerms } from '../model/allowances';
-import { isPaidHoliday } from '../model/public-holidays';
-import type { PayPeriod } from '../model/work-time';
+import { estimateAllowances, type AllowanceEstimate, type AllowanceTerms } from '@chulgeunkok/domain/payroll/model/allowances';
+import { isPaidHoliday } from '@chulgeunkok/domain/payroll/model/public-holidays';
+import type { PayPeriod } from '@chulgeunkok/domain/payroll/model/work-time';
 
 import { loadPeriodAttendances, restrictToPeriod, type PeriodAttendanceRow } from './period-attendances';
 

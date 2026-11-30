@@ -1,11 +1,11 @@
 import type { DbClient, EmploymentTerms, EmploymentTermsSchedule, LaborReview } from '@chulgeunkok/db';
 
 import { ApiError } from '@/server/http/api-error';
-import { toStoreLocalDate } from '@/shared/lib/format-time';
+import { toStoreLocalDate } from '@chulgeunkok/domain/common/format-time';
 
-import { weeklyContractMinutes } from '../model/labor-rules';
-import type { LaborReviewDto, TermsDto } from '../model/labor-types';
-import { reviewCopy, reviewPresentation } from '../model/review-copy';
+import { weeklyContractMinutes } from '@chulgeunkok/domain/labor/model/labor-rules';
+import type { LaborReviewDto, TermsDto } from '@chulgeunkok/domain/labor/model/labor-types';
+import { reviewCopy, reviewPresentation } from '@chulgeunkok/domain/labor/model/review-copy';
 
 const MINUTES_PER_DAY = 1440;
 

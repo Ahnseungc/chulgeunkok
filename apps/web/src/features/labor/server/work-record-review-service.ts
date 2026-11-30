@@ -1,16 +1,16 @@
 import { Prisma, type LaborReviewType, type PrismaClient } from '@chulgeunkok/db';
 
-import { hasRecordedBreaks } from '@/features/payroll/model/recorded-breaks';
-import { localMidnight, toLocalDate, toSegments } from '@/features/payroll/model/work-time';
+import { hasRecordedBreaks } from '@chulgeunkok/domain/payroll/model/recorded-breaks';
+import { localMidnight, toLocalDate, toSegments } from '@chulgeunkok/domain/payroll/model/work-time';
 
-import { FULL_TIME_WEEKLY_MINUTES, dailyLaborMinutes, weeklyContractMinutes } from '../model/labor-rules';
+import { FULL_TIME_WEEKLY_MINUTES, dailyLaborMinutes, weeklyContractMinutes } from '@chulgeunkok/domain/labor/model/labor-rules';
 import {
   isRecordedBreakShort,
   nightWorkMinutes,
   overtimeReason,
   weekdayOfLocalDate,
   weekStartOf,
-} from '../model/work-record-rules';
+} from '@chulgeunkok/domain/labor/model/work-record-rules';
 
 import { findRuleSet } from './labor-context';
 import { OPEN_REVIEW_STATUSES } from './review-service';

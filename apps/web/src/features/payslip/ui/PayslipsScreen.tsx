@@ -3,9 +3,9 @@
 import { ActionButton, Snackbar, Text } from '@seed-design/react';
 import { useState } from 'react';
 
-import { PHONE_VERIFICATION_REQUIRED } from '@/features/auth/model/after-login';
+import { PHONE_VERIFICATION_REQUIRED } from '@chulgeunkok/domain/auth/model/after-login';
 import PhoneVerificationPrompt from '@/features/auth/ui/PhoneVerificationPrompt';
-import { formatWon as won } from '@/features/payroll/model/payroll-types';
+import { formatWon as won } from '@chulgeunkok/domain/payroll/model/payroll-types';
 import { CardStaggerList } from '@/shared/motion/CardStaggerList';
 import { AppLink } from '@/shared/ui/AppLink';
 import InlineAlert from '@/shared/ui/InlineAlert';
@@ -14,7 +14,7 @@ import ScreenHeader from '@/shared/ui/ScreenHeader';
 import Sheet from '@/shared/ui/Sheet';
 import { useToast } from '@/shared/ui/useToast';
 
-import type { PayslipListItemDto } from '../model/payslip-types';
+import type { PayslipListItemDto } from '@chulgeunkok/domain/payslip/model/payslip-types';
 
 import { payslipChipOf, SEND_BLOCK_MESSAGE, UNRESOLVED_WARNING, unresolvedLabelOf } from './payslip-labels';
 import { bulkSendTargetOf, usePayslips } from './usePayslips';

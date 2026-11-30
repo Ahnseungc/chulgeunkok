@@ -1,4 +1,4 @@
-import { UpdateMemberBody } from '@/features/staff/schema';
+import { UpdateMemberBody } from '@chulgeunkok/domain/staff/schema';
 import { getMember, updateMember } from '@/features/staff/server/member-service';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';

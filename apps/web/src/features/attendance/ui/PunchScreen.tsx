@@ -5,12 +5,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 
-import { formatClock, formatDuration } from '@/shared/lib/format-time';
+import { formatClock, formatDuration } from '@chulgeunkok/domain/common/format-time';
 import { SuccessEntrance, SuccessEntranceItem, SuccessEntranceMark } from '@/shared/motion/SuccessEntrance';
 import KokMark from '@/shared/ui/KokMark';
 import { TEXT_PLACEHOLDER } from '@/shared/ui/text-placeholder';
 
-import type { PunchAction, PunchPreviewDto } from '../model/punch-types';
+import type { PunchAction, PunchPreviewDto } from '@chulgeunkok/domain/attendance/model/punch-types';
 
 import { usePunch, type PunchState } from './usePunch';
 

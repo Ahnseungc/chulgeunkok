@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 
 import { DEVICE_COOKIE } from '@/features/auth/server/device';
-import { DEV_USERS, type DevUserId } from '@/features/dev/model/dev-screens';
+import { DEV_USERS, type DevUserId } from '@chulgeunkok/domain/dev/model/dev-screens';
 
 const DEV_USER_COOKIE = 'dev_user_id';
 

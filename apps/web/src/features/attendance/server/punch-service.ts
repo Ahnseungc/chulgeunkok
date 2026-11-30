@@ -8,15 +8,15 @@ import {
 } from '@/server/http/idempotency';
 
 import { evaluateAttendanceReviewsSafely } from '@/features/labor/server/work-record-review-service';
-import { hasRecordedBreaks } from '@/features/payroll/model/recorded-breaks';
+import { hasRecordedBreaks } from '@chulgeunkok/domain/payroll/model/recorded-breaks';
 
-import { isOutsideStoreArea } from '../model/store-area';
+import { isOutsideStoreArea } from '@chulgeunkok/domain/attendance/model/store-area';
 import type {
   AttendanceDto,
   PunchAction,
   PunchPreviewDto,
   PunchResultDto,
-} from '../model/punch-types';
+} from '@chulgeunkok/domain/attendance/model/punch-types';
 
 import { closeOpenBreak } from './break-service';
 import {

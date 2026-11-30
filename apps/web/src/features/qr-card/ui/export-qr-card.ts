@@ -5,8 +5,8 @@
 
 import { PDFDocument } from 'pdf-lib';
 
-import { QR_CARD_SIZE_MM } from '../model/qr-card-layout';
-import type { QrCardLayoutKey } from '../model/qr-card-types';
+import { QR_CARD_SIZE_MM } from '@chulgeunkok/domain/qr-card/model/qr-card-layout';
+import type { QrCardLayoutKey } from '@chulgeunkok/domain/qr-card/model/qr-card-types';
 
 const POINTS_PER_INCH = 72;
 const MM_PER_INCH = 25.4;

@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getPunchPreview } from '@/features/attendance/server/punch-service';
 import type { BusinessStatus } from '@/server/integrations/nts-business-status';
 
-import type { CreateStoreInput } from '../schema';
+import type { CreateStoreInput } from '@chulgeunkok/domain/store/schema';
 
 import { createStore, MAX_OWNED_STORES, verifyBusinessNumber } from './store-service';
 

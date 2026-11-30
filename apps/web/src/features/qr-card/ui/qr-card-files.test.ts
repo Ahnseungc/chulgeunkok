@@ -3,7 +3,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { QR_LOGO_MAX_BYTES } from '../model/qr-card-types';
+import { QR_LOGO_MAX_BYTES } from '@chulgeunkok/domain/qr-card/model/qr-card-types';
 
 import { QrLogoResizeError, resizeLogo } from './qr-card-files';
 

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 
-import type { VerifyOtpResultDto } from '@/features/auth/model/me-types';
-import { VerifyOtpBody } from '@/features/auth/schema';
+import type { VerifyOtpResultDto } from '@chulgeunkok/domain/auth/model/me-types';
+import { VerifyOtpBody } from '@chulgeunkok/domain/auth/schema';
 import { setDeviceCookie } from '@/features/auth/server/device';
 import { verifyOtp } from '@/features/auth/server/otp-service';
 import { getSessionUserId } from '@/server/auth/session';

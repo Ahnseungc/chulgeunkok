@@ -3,12 +3,12 @@
 import { ActionButton, Text } from '@seed-design/react';
 import { useEffect, useState } from 'react';
 
-import { formatLocalDate, formatPeriodRange, toStoreLocalDate } from '@/shared/lib/format-time';
+import { formatLocalDate, formatPeriodRange, toStoreLocalDate } from '@chulgeunkok/domain/common/format-time';
 import { PageStaggerEntrance, PageStaggerEntranceItem } from '@/shared/motion/PageStaggerEntrance';
 import InlineAlert from '@/shared/ui/InlineAlert';
 import LabeledTextField from '@/shared/ui/LabeledTextField';
 
-import { HEADCOUNT_LABEL, type HeadcountBandValue, type StoreSettingsDto } from '../model/store-settings-types';
+import { HEADCOUNT_LABEL, type HeadcountBandValue, type StoreSettingsDto } from '@chulgeunkok/domain/store/model/store-settings-types';
 
 import HeadcountEstimateNote from './HeadcountEstimateNote';
 import QrRotateSection from './QrRotateSection';

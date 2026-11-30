@@ -6,8 +6,8 @@ import { apiFetch } from '@/shared/lib/api-client';
 import { errorMessageOf } from '@/shared/lib/useApiResource';
 import { useToast } from '@/shared/ui/useToast';
 
-import type { AssignableRole, MemberPermission } from '../model/member-types';
-import type { UpdateMemberInput } from '../schema';
+import type { AssignableRole, MemberPermission } from '@chulgeunkok/domain/staff/model/member-types';
+import type { UpdateMemberInput } from '@chulgeunkok/domain/staff/schema';
 
 /** 화면에 보이는 순서이자 보내는 순서 */
 export const PERMISSION_ORDER = ['PAYROLL_READ', 'TERMS_EDIT'] as const satisfies readonly MemberPermission[];

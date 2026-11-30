@@ -1,4 +1,4 @@
-import type { PlaceDto } from '@/features/store/model/place-types';
+import type { PlaceDto } from '@chulgeunkok/domain/store/model/place-types';
 
 /** KAKAO_REST_API_KEY가 없을 때 개발용 검색 결과. 실제 가게가 아닌 예시 데이터다 */
 export const DEV_PLACES: readonly PlaceDto[] = [

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-import { SaveQrLogoBody } from '@/features/qr-card/schema';
+import { SaveQrLogoBody } from '@chulgeunkok/domain/qr-card/schema';
 import { deleteQrLogo, getQrLogo, saveQrLogo } from '@/features/qr-card/server/qr-design-service';
 import { db } from '@/server/db';
 import { ApiError } from '@/server/http/api-error';

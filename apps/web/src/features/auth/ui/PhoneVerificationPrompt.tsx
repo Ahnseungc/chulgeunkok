@@ -4,7 +4,7 @@ import { ActionButton, Text } from '@seed-design/react';
 import type { Route } from 'next';
 import { useRouter } from 'next/navigation';
 
-import { phoneVerificationPath } from '../model/after-login';
+import { phoneVerificationPath } from '@chulgeunkok/domain/auth/model/after-login';
 
 const DEFAULT_MESSAGE = '급여를 보려면 휴대폰 인증이 필요해요.';
 

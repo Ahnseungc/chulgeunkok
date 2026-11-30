@@ -1,4 +1,4 @@
-import { afterLoginPath } from '@/features/auth/model/after-login';
+import { afterLoginPath } from '@chulgeunkok/domain/auth/model/after-login';
 import OwnerLoginScreen from '@/features/auth/ui/OwnerLoginScreen';
 
 interface OwnerLoginPageProps {

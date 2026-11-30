@@ -3,7 +3,7 @@ import type { Attendance, DbClient } from '@chulgeunkok/db';
 import { hashToken } from '@/server/crypto/hash-token';
 import { ApiError } from '@/server/http/api-error';
 
-import type { AttendanceDto, PunchAction } from '../model/punch-types';
+import type { AttendanceDto, PunchAction } from '@chulgeunkok/domain/attendance/model/punch-types';
 
 /** QR 토큰 → 매장. 없음 QR_TOKEN_INVALID, 폐기 QR_TOKEN_REVOKED */
 export async function resolveQrStore(db: DbClient, qrToken: string) {

@@ -4,8 +4,8 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { MeDto } from '@/features/auth/model/me-types';
-import type { MyPayslipListItemDto } from '@/features/payslip/model/payslip-types';
+import type { MeDto } from '@chulgeunkok/domain/auth/model/me-types';
+import type { MyPayslipListItemDto } from '@chulgeunkok/domain/payslip/model/payslip-types';
 
 import MyScreen from './MyScreen';
 

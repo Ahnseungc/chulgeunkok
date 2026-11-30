@@ -1,6 +1,6 @@
 import { ApiError } from '@/server/http/api-error';
 
-import { QR_LOGO_MAX_BYTES } from '../model/qr-card-types';
+import { QR_LOGO_MAX_BYTES } from '@chulgeunkok/domain/qr-card/model/qr-card-types';
 
 const DATA_URL = /^data:[\w/+.-]+;base64,([A-Za-z0-9+/]+={0,2})$/;
 const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);

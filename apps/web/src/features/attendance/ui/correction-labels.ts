@@ -1,4 +1,4 @@
-import type { CorrectionStatus, CorrectionType } from '../model/attendance-admin-types';
+import type { CorrectionStatus, CorrectionType } from '@chulgeunkok/domain/attendance/model/attendance-admin-types';
 
 export const CORRECTION_TYPE_LABEL = {
   TIME: '시각 수정',

@@ -10,8 +10,8 @@ import {
   QR_CARD_TITLE_MAX,
   type QrCardColorKey,
   type QrCardDesignDto,
-} from '../model/qr-card-types';
-import type { SaveQrDesignBody } from '../schema';
+} from '@chulgeunkok/domain/qr-card/model/qr-card-types';
+import type { SaveQrDesignBody } from '@chulgeunkok/domain/qr-card/schema';
 
 import { parseLogoDataUrl } from './logo-image';
 

@@ -2,11 +2,11 @@
 
 import { Text } from '@seed-design/react';
 
-import { formatClock, formatLocalDate, toStoreLocalDate } from '@/shared/lib/format-time';
+import { formatClock, formatLocalDate, toStoreLocalDate } from '@chulgeunkok/domain/common/format-time';
 import { useApiResource } from '@/shared/lib/useApiResource';
 import InlineAlert from '@/shared/ui/InlineAlert';
 
-import type { MembershipEventDto } from '../model/member-types';
+import type { MembershipEventDto } from '@chulgeunkok/domain/staff/model/member-types';
 
 import { describeMembershipEvent } from './membership-event-copy';
 

@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-import { SaveQrDesignBody } from '@/features/qr-card/schema';
+import { SaveQrDesignBody } from '@chulgeunkok/domain/qr-card/schema';
 import { getQrDesign, saveQrDesign } from '@/features/qr-card/server/qr-design-service';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';

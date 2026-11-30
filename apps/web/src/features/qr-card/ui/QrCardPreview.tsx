@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import InlineAlert from '@/shared/ui/InlineAlert';
 
-import type { QrCardDesignDto } from '../model/qr-card-types';
+import type { QrCardDesignDto } from '@chulgeunkok/domain/qr-card/model/qr-card-types';
 
 import { renderQrCard } from './render-qr-card';
 

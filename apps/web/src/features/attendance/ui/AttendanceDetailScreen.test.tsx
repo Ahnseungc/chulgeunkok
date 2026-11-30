@@ -4,7 +4,7 @@
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { AttendanceDetailDto } from '../model/attendance-admin-types';
+import type { AttendanceDetailDto } from '@chulgeunkok/domain/attendance/model/attendance-admin-types';
 
 import AttendanceDetailScreen from './AttendanceDetailScreen';
 

@@ -4,7 +4,7 @@
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { MembershipEventDto } from '../model/member-types';
+import type { MembershipEventDto } from '@chulgeunkok/domain/staff/model/member-types';
 
 import MemberHistorySection from './MemberHistorySection';
 

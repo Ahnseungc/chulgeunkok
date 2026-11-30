@@ -1,10 +1,10 @@
 import { Prisma, type PrismaClient } from '@chulgeunkok/db';
 
-import { addDays, localMidnight, toLocalDate } from '@/features/payroll/model/work-time';
+import { addDays, localMidnight, toLocalDate } from '@chulgeunkok/domain/payroll/model/work-time';
 import { getPushSender, type PushMessage, type PushSender } from '@/server/integrations/push';
 import { notifyDevices } from '@/server/integrations/push-devices';
 
-import { dueShiftReminders, formatLocalClock, type ShiftReminderSlot } from '../model/shift-reminders';
+import { dueShiftReminders, formatLocalClock, type ShiftReminderSlot } from '@chulgeunkok/domain/attendance/model/shift-reminders';
 
 const HOUR_MS = 60 * 60 * 1000;
 /** 소정 출근 2시간 전부터 찍은 출근은 "이미 출근함"으로 본다 (docs/specs/notifications §6) */

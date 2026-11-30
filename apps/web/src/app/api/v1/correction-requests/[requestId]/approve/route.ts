@@ -1,4 +1,4 @@
-import { ApproveCorrectionBody } from '@/features/attendance/schema';
+import { ApproveCorrectionBody } from '@chulgeunkok/domain/attendance/schema';
 import { approveCorrectionRequest } from '@/features/attendance/server/correction-service';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';

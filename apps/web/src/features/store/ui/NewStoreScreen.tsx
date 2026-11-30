@@ -10,7 +10,7 @@ import { PageStaggerEntrance, PageStaggerEntranceItem } from '@/shared/motion/Pa
 import InlineAlert, { FLOW_REVEAL_CLASS, FLOW_REVEAL_GAP_PX } from '@/shared/ui/InlineAlert';
 import LabeledTextField from '@/shared/ui/LabeledTextField';
 
-import type { PlaceDto } from '../model/place-types';
+import type { PlaceDto } from '@chulgeunkok/domain/store/model/place-types';
 
 import StoreQrCard from './StoreQrCard';
 import { useBusinessVerification, useCreateStore, usePlaceSearch, type HeadcountBand } from './useNewStore';

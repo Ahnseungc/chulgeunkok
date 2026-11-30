@@ -2,7 +2,7 @@ import type { PrismaClient } from '@chulgeunkok/db';
 import { createTestDb } from '@chulgeunkok/db/testing';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
-import { AdminCreateAttendanceBody } from '../schema';
+import { AdminCreateAttendanceBody } from '@chulgeunkok/domain/attendance/schema';
 
 import {
   applyAttendanceChange,

@@ -2,7 +2,7 @@ import type { PrismaClient } from '@chulgeunkok/db';
 
 import { ApiError } from '@/server/http/api-error';
 
-import type { MeDto } from '../model/me-types';
+import type { MeDto } from '@chulgeunkok/domain/auth/model/me-types';
 
 import { PENDING_NAME } from './otp-service';
 

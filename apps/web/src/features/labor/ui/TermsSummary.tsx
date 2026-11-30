@@ -1,9 +1,9 @@
 import { Text } from '@seed-design/react';
 
-import { formatDuration } from '@/shared/lib/format-time';
+import { formatDuration } from '@chulgeunkok/domain/common/format-time';
 
-import { DEDUCTION_TYPE_LABEL, type TermsDto } from '../model/labor-types';
-import { WEEKDAY_LABELS } from '../model/review-copy';
+import { DEDUCTION_TYPE_LABEL, type TermsDto } from '@chulgeunkok/domain/labor/model/labor-types';
+import { WEEKDAY_LABELS } from '@chulgeunkok/domain/labor/model/review-copy';
 
 const MINUTE_MS = 60_000;
 

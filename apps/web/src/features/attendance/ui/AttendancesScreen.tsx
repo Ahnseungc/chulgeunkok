@@ -4,13 +4,13 @@ import { useOnRevive } from '@ahnseungchan/webviewkit';
 import { ActionButton, Text } from '@seed-design/react';
 import { useState } from 'react';
 
-import type { MemberSummaryDto } from '@/features/staff/model/member-types';
-import { formatClock, formatDuration, formatLocalDate } from '@/shared/lib/format-time';
+import type { MemberSummaryDto } from '@chulgeunkok/domain/staff/model/member-types';
+import { formatClock, formatDuration, formatLocalDate } from '@chulgeunkok/domain/common/format-time';
 import { useApiResource } from '@/shared/lib/useApiResource';
 import { CardStaggerList } from '@/shared/motion/CardStaggerList';
 import PeriodNav from '@/shared/ui/PeriodNav';
 
-import type { AttendanceListDto, AttendanceRowDto } from '../model/attendance-admin-types';
+import type { AttendanceListDto, AttendanceRowDto } from '@chulgeunkok/domain/attendance/model/attendance-admin-types';
 
 import AddAttendanceSheet from './AddAttendanceSheet';
 import { AppLink } from '@/shared/ui/AppLink';

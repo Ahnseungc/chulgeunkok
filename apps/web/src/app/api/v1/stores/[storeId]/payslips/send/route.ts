@@ -1,4 +1,4 @@
-import { SendPayslipsBody } from '@/features/payslip/schema';
+import { SendPayslipsBody } from '@chulgeunkok/domain/payslip/schema';
 import { sendPayslips } from '@/features/payslip/server/payslip-send-service';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';

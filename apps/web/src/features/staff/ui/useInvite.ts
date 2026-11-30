@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { apiFetch, ApiRequestError } from '@/shared/lib/api-client';
 import { notifyDeviceRegistered } from '@/shared/lib/app-shell';
 
-import type { AcceptInvitationResultDto, InvitationInfoDto } from '../model/invitation-types';
+import type { AcceptInvitationResultDto, InvitationInfoDto } from '@chulgeunkok/domain/staff/model/invitation-types';
 
 const NETWORK_ERROR_MESSAGE = '연결이 불안정해요. 잠시 후 다시 시도해 주세요.';
 

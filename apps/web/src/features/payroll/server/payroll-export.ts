@@ -1,6 +1,6 @@
-import { formatClock } from '@/shared/lib/format-time';
+import { formatClock } from '@chulgeunkok/domain/common/format-time';
 
-import { toCsv, toHourMinute, toMinutes, type CsvCell } from '../model/payroll-csv';
+import { toCsv, toHourMinute, toMinutes, type CsvCell } from '@chulgeunkok/domain/payroll/model/payroll-csv';
 
 import type { PayrollPreviewWithRows } from './payroll-service';
 

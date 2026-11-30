@@ -1,4 +1,4 @@
-import { UpdateMeBody } from '@/features/auth/schema';
+import { UpdateMeBody } from '@chulgeunkok/domain/auth/schema';
 import { getMe, updateMyName } from '@/features/auth/server/me-service';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';

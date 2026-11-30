@@ -4,7 +4,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { QR_CARD_DEFAULT_MESSAGE, type QrCardDesignDto } from '../model/qr-card-types';
+import { QR_CARD_DEFAULT_MESSAGE, type QrCardDesignDto } from '@chulgeunkok/domain/qr-card/model/qr-card-types';
 
 import { qrCardFileName, qrCardToPdf } from './export-qr-card';
 import QrCardPreview from './QrCardPreview';

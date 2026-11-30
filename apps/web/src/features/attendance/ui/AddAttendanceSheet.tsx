@@ -3,9 +3,9 @@
 import { ActionButton, Text } from '@seed-design/react';
 import { useId, useState } from 'react';
 
-import type { MemberSummaryDto } from '@/features/staff/model/member-types';
+import type { MemberSummaryDto } from '@chulgeunkok/domain/staff/model/member-types';
 import { apiFetch } from '@/shared/lib/api-client';
-import { fromLocalDateTimeInput, toStoreLocalDate } from '@/shared/lib/format-time';
+import { fromLocalDateTimeInput, toStoreLocalDate } from '@chulgeunkok/domain/common/format-time';
 import { errorMessageOf } from '@/shared/lib/useApiResource';
 import InlineAlert from '@/shared/ui/InlineAlert';
 import LabeledTextField from '@/shared/ui/LabeledTextField';

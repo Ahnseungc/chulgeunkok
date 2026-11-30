@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import ToastProvider from '@/shared/ui/Toast';
 
-import type { PayslipListDto, PayslipListItemDto } from '../model/payslip-types';
+import type { PayslipListDto, PayslipListItemDto } from '@chulgeunkok/domain/payslip/model/payslip-types';
 
 import PayslipsScreen from './PayslipsScreen';
 

@@ -3,9 +3,9 @@ import type { EmploymentTerms, Membership, Prisma, PrismaClient } from '@chulgeu
 import { requireMembership } from '@/server/auth/require-membership';
 import { ApiError } from '@/server/http/api-error';
 
-import { evaluateTermsReviews } from '../model/labor-rules';
-import type { CreateTermsResultDto, TermsDto } from '../model/labor-types';
-import { toWorkMinutes, type CreateTermsInput } from '../schema';
+import { evaluateTermsReviews } from '@chulgeunkok/domain/labor/model/labor-rules';
+import type { CreateTermsResultDto, TermsDto } from '@chulgeunkok/domain/labor/model/labor-types';
+import { toWorkMinutes, type CreateTermsInput } from '@chulgeunkok/domain/labor/schema';
 
 import { dateColumn, findRuleSet, storeMidnight, toReviewDtos, toTermsDto } from './labor-context';
 

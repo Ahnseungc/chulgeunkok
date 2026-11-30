@@ -10,8 +10,8 @@ import type {
   AcceptInvitationResultDto,
   CreateInvitationResultDto,
   InvitationInfoDto,
-} from '../model/invitation-types';
-import type { CreateInvitationInput } from '../schema';
+} from '@chulgeunkok/domain/staff/model/invitation-types';
+import type { CreateInvitationInput } from '@chulgeunkok/domain/staff/schema';
 
 import { recordMembershipChange } from './membership-events';
 

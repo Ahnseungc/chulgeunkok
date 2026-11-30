@@ -1,4 +1,4 @@
-import { CreateStoreBody } from '@/features/store/schema';
+import { CreateStoreBody } from '@chulgeunkok/domain/store/schema';
 import { createStore } from '@/features/store/server/store-service';
 import { db } from '@/server/db';
 import { notImplemented } from '@/server/http/api-error';

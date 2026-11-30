@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { apiFetch } from '@/shared/lib/api-client';
 import { errorMessageOf, useApiResource } from '@/shared/lib/useApiResource';
 
-import { QR_CARD_MESSAGE_MAX, QR_CARD_TITLE_MAX, type QrCardDesignDto } from '../model/qr-card-types';
+import { QR_CARD_MESSAGE_MAX, QR_CARD_TITLE_MAX, type QrCardDesignDto } from '@chulgeunkok/domain/qr-card/model/qr-card-types';
 
 import { downloadQrCard, isLogoType, loadImage, QrLogoResizeError, resizeLogo, type QrCardFileKind } from './qr-card-files';
 

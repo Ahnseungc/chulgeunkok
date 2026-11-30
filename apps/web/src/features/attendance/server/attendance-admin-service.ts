@@ -1,7 +1,7 @@
 import { Prisma, type Attendance, type AttendanceStatus, type PrismaClient } from '@chulgeunkok/db';
 
 import { evaluateAttendanceReviewsSafely } from '@/features/labor/server/work-record-review-service';
-import { getStorePayPeriod, payPeriodConfigOf, toLocalDate } from '@/features/payroll/model/work-time';
+import { getStorePayPeriod, payPeriodConfigOf, toLocalDate } from '@chulgeunkok/domain/payroll/model/work-time';
 import { loadPeriodAttendances, resolvePeriod, type PeriodAttendanceRow } from '@/features/payroll/server/period-attendances';
 import { requireMembership } from '@/server/auth/require-membership';
 import { ApiError } from '@/server/http/api-error';
@@ -11,7 +11,7 @@ import type {
   AttendanceListDto,
   AttendanceRowDto,
   AttendanceSnapshot,
-} from '../model/attendance-admin-types';
+} from '@chulgeunkok/domain/attendance/model/attendance-admin-types';
 
 import { clampBreaksToAttendance, closeOpenBreak, toBreakDto } from './break-service';
 import { toCorrectionDto } from './correction-dto';

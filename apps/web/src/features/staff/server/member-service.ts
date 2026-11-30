@@ -6,8 +6,8 @@ import { canAccessStore } from '@/server/auth/access';
 import { canAccessVerified, requireMembership } from '@/server/auth/require-membership';
 import { ApiError } from '@/server/http/api-error';
 
-import type { MemberDetailDto, MemberSummaryDto, TermsAccess } from '../model/member-types';
-import type { UpdateMemberInput } from '../schema';
+import type { MemberDetailDto, MemberSummaryDto, TermsAccess } from '@chulgeunkok/domain/staff/model/member-types';
+import type { UpdateMemberInput } from '@chulgeunkok/domain/staff/schema';
 
 import { recordMembershipChange } from './membership-events';
 

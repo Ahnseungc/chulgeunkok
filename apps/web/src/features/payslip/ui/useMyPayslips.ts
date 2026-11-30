@@ -1,9 +1,9 @@
 'use client';
 
-import type { MeDto } from '@/features/auth/model/me-types';
+import type { MeDto } from '@chulgeunkok/domain/auth/model/me-types';
 import { useApiResource } from '@/shared/lib/useApiResource';
 
-import type { MyPayslipListItemDto } from '../model/payslip-types';
+import type { MyPayslipListItemDto } from '@chulgeunkok/domain/payslip/model/payslip-types';
 
 /** 직원 화면은 로그인 화면이 없다 (docs/specs/auth §1) */
 const EMPLOYEE_OPTIONS = { loginPath: null } as const;

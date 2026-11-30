@@ -1,4 +1,4 @@
-import { SendOtpBody } from '@/features/auth/schema';
+import { SendOtpBody } from '@chulgeunkok/domain/auth/schema';
 import { sendOtp } from '@/features/auth/server/otp-service';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';

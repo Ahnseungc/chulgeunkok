@@ -1,4 +1,4 @@
-import { UpdatePayslipBody } from '@/features/payslip/schema';
+import { UpdatePayslipBody } from '@chulgeunkok/domain/payslip/schema';
 import { updatePayslip } from '@/features/payslip/server/payslip-edit-service';
 import { getPayslip } from '@/features/payslip/server/payslip-query-service';
 import { db } from '@/server/db';

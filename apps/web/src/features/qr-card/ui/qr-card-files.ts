@@ -4,9 +4,9 @@
 
 import { saveFile } from '@/shared/lib/save-file';
 
-import { QR_CARD_WHITE_BOX } from '../model/qr-card-colors';
-import { QR_CARD_PIXELS } from '../model/qr-card-layout';
-import { QR_LOGO_MAX_BYTES, type QrCardDesignDto } from '../model/qr-card-types';
+import { QR_CARD_WHITE_BOX } from '@chulgeunkok/domain/qr-card/model/qr-card-colors';
+import { QR_CARD_PIXELS } from '@chulgeunkok/domain/qr-card/model/qr-card-layout';
+import { QR_LOGO_MAX_BYTES, type QrCardDesignDto } from '@chulgeunkok/domain/qr-card/model/qr-card-types';
 
 import { qrCardFileName, qrCardToPdf, qrCardToPng } from './export-qr-card';
 import { renderQrCard } from './render-qr-card';

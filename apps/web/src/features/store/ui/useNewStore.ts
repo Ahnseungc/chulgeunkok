@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 
 import { apiFetch, ApiRequestError } from '@/shared/lib/api-client';
 
-import type { BusinessVerificationDto, CreateStoreResultDto, PlaceDto } from '../model/place-types';
+import type { BusinessVerificationDto, CreateStoreResultDto, PlaceDto } from '@chulgeunkok/domain/store/model/place-types';
 
 const SEARCH_DEBOUNCE_MS = 300;
 const MIN_QUERY_LENGTH = 2;

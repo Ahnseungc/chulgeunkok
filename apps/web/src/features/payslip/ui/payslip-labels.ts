@@ -1,4 +1,4 @@
-import type { PayslipStatusValue } from '../model/payslip-types';
+import type { PayslipStatusValue } from '@chulgeunkok/domain/payslip/model/payslip-types';
 
 /** 목록·상세 상태 칩 (docs/specs/payslip §5.1) */
 export function payslipChipOf(payslip: { status: PayslipStatusValue; version: number }): { label: string; className: string } {

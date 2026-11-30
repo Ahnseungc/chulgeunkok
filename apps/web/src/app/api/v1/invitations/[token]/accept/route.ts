@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 
 import { setDeviceCookie } from '@/features/auth/server/device';
-import { AcceptInvitationBody, InvitationToken } from '@/features/staff/schema';
+import { AcceptInvitationBody, InvitationToken } from '@chulgeunkok/domain/staff/schema';
 import { acceptInvitation } from '@/features/staff/server/invitation-service';
 import { findSessionUserId } from '@/server/auth/session';
 import { db } from '@/server/db';

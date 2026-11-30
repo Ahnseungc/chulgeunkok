@@ -1,4 +1,4 @@
-import { LaborRuleQuery } from '@/features/labor/schema';
+import { LaborRuleQuery } from '@chulgeunkok/domain/labor/schema';
 import { findRuleSet } from '@/features/labor/server/labor-context';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';

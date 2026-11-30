@@ -1,4 +1,4 @@
-import { MemberListQuery } from '@/features/staff/schema';
+import { MemberListQuery } from '@chulgeunkok/domain/staff/schema';
 import { listMembers } from '@/features/staff/server/member-service';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';

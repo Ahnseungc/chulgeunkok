@@ -1,4 +1,4 @@
-import { CreateInvitationBody, InvitationListQuery } from '@/features/staff/schema';
+import { CreateInvitationBody, InvitationListQuery } from '@chulgeunkok/domain/staff/schema';
 import { createInvitation } from '@/features/staff/server/invitation-service';
 import { db } from '@/server/db';
 import { notImplemented } from '@/server/http/api-error';

@@ -1,11 +1,11 @@
 import type { PrismaClient } from '@chulgeunkok/db';
 
-import { payPeriodConfigOf, summarizePeriod, toLocalDate } from '@/features/payroll/model/work-time';
+import { payPeriodConfigOf, summarizePeriod, toLocalDate } from '@chulgeunkok/domain/payroll/model/work-time';
 import { loadPeriodWithAllowances } from '@/features/payroll/server/allowance-service';
 import { resolvePeriod } from '@/features/payroll/server/period-attendances';
 import { requireMembership } from '@/server/auth/require-membership';
 
-import type { MyAttendancesDto } from '../model/my-attendance-types';
+import type { MyAttendancesDto } from '@chulgeunkok/domain/attendance/model/my-attendance-types';
 
 import { toRowDto } from './attendance-admin-service';
 

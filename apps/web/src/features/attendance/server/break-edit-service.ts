@@ -4,12 +4,12 @@ import { evaluateAttendanceReviewsSafely } from '@/features/labor/server/work-re
 import { requireMembership } from '@/server/auth/require-membership';
 import { ApiError } from '@/server/http/api-error';
 
-import type { AttendanceDetailDto } from '../model/attendance-admin-types';
+import type { AttendanceDetailDto } from '@chulgeunkok/domain/attendance/model/attendance-admin-types';
 import {
   BREAK_END_BEFORE_START_MESSAGE as END_BEFORE_START_MESSAGE,
   BREAK_OUT_OF_RANGE_MESSAGE as OUT_OF_RANGE_MESSAGE,
   BREAK_OVERLAP_MESSAGE as OVERLAP_MESSAGE,
-} from '../model/break-rules';
+} from '@chulgeunkok/domain/attendance/model/break-rules';
 
 import { getAttendanceDetail, snapshot } from './attendance-admin-service';
 import { isOutsideCorrectionWindow } from './correction-window';

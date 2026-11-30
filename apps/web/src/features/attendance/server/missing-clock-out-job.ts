@@ -1,7 +1,7 @@
 import type { PrismaClient } from '@chulgeunkok/db';
 
-import { missingClockOutDeadline } from '@/features/labor/model/work-record-rules';
-import { localWeekday } from '@/features/payroll/model/work-time';
+import { missingClockOutDeadline } from '@chulgeunkok/domain/labor/model/work-record-rules';
+import { localWeekday } from '@chulgeunkok/domain/payroll/model/work-time';
 
 import { closeOpenBreak } from './break-service';
 import { lockMembership } from './punch-context';

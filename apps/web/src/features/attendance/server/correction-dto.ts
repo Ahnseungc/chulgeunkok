@@ -1,6 +1,6 @@
 import type { Attendance, CorrectionRequest, Membership, User } from '@chulgeunkok/db';
 
-import type { CorrectionDto } from '../model/attendance-admin-types';
+import type { CorrectionDto } from '@chulgeunkok/domain/attendance/model/attendance-admin-types';
 
 export type CorrectionWithAttendance = CorrectionRequest & {
   attendance: Attendance & { membership: Membership & { user: User } };

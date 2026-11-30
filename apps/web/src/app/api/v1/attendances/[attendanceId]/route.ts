@@ -1,4 +1,4 @@
-import { AdminUpdateAttendanceBody } from '@/features/attendance/schema';
+import { AdminUpdateAttendanceBody } from '@chulgeunkok/domain/attendance/schema';
 import { getAttendanceDetail, updateAttendanceByAdmin } from '@/features/attendance/server/attendance-admin-service';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';

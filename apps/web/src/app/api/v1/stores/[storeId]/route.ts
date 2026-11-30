@@ -1,4 +1,4 @@
-import { UpdateStoreBody } from '@/features/store/schema';
+import { UpdateStoreBody } from '@chulgeunkok/domain/store/schema';
 import { getStoreSummary } from '@/features/store/server/store-service';
 import { updateStore } from '@/features/store/server/store-settings-service';
 import { db } from '@/server/db';

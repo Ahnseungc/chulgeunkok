@@ -3,7 +3,7 @@ import type { LaborReviewStatus, PrismaClient } from '@chulgeunkok/db';
 import { requireMembership } from '@/server/auth/require-membership';
 import { ApiError } from '@/server/http/api-error';
 
-import type { LaborReviewDto } from '../model/labor-types';
+import type { LaborReviewDto } from '@chulgeunkok/domain/labor/model/labor-types';
 
 import { toReviewDtos } from './labor-context';
 

@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from 'react';
 
-import type { DeductionTypeValue } from '@/features/labor/model/labor-types';
+import type { DeductionTypeValue } from '@chulgeunkok/domain/labor/model/labor-types';
 import { apiFetch } from '@/shared/lib/api-client';
 import { errorMessageOf, useApiResource } from '@/shared/lib/useApiResource';
 
-import type { PayslipDetailDto, PayslipLineDto } from '../model/payslip-types';
+import type { PayslipDetailDto, PayslipLineDto } from '@chulgeunkok/domain/payslip/model/payslip-types';
 
 import { SEND_BLOCK_MESSAGE } from './payslip-labels';
 

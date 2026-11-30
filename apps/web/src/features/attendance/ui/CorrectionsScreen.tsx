@@ -3,15 +3,15 @@
 import { ActionButton, Text } from '@seed-design/react';
 import { useState } from 'react';
 
-import { toLocalDate } from '@/features/payroll/model/work-time';
+import { toLocalDate } from '@chulgeunkok/domain/payroll/model/work-time';
 import { apiFetch } from '@/shared/lib/api-client';
-import { formatClock, formatLocalDate } from '@/shared/lib/format-time';
+import { formatClock, formatLocalDate } from '@chulgeunkok/domain/common/format-time';
 import { errorMessageOf, useApiResource } from '@/shared/lib/useApiResource';
 import { CardStaggerList } from '@/shared/motion/CardStaggerList';
 import LabeledTextField from '@/shared/ui/LabeledTextField';
 import Sheet from '@/shared/ui/Sheet';
 
-import type { CorrectionDto } from '../model/attendance-admin-types';
+import type { CorrectionDto } from '@chulgeunkok/domain/attendance/model/attendance-admin-types';
 
 import { CORRECTION_TYPE_LABEL } from './correction-labels';
 import { AppLink } from '@/shared/ui/AppLink';

@@ -4,7 +4,7 @@
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-import type { MemberDetailDto } from '../model/member-types';
+import type { MemberDetailDto } from '@chulgeunkok/domain/staff/model/member-types';
 
 import MemberDetailScreen from './MemberDetailScreen';
 

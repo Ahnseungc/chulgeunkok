@@ -1,4 +1,4 @@
-import { PayrollPreviewQuery } from '@/features/payroll/schema';
+import { PayrollPreviewQuery } from '@chulgeunkok/domain/payroll/schema';
 import { getPayrollPreview } from '@/features/payroll/server/payroll-service';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';

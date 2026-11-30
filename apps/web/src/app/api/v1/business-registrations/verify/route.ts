@@ -1,4 +1,4 @@
-import { VerifyBusinessBody } from '@/features/store/schema';
+import { VerifyBusinessBody } from '@chulgeunkok/domain/store/schema';
 import { verifyBusinessNumber } from '@/features/store/server/store-service';
 import { defineRoute } from '@/server/http/define-route';
 

@@ -5,12 +5,12 @@
 
 import type { DbClient, Membership, Payslip, PayslipLine, PrismaClient } from '@chulgeunkok/db';
 
-import { localMidnight, payPeriodConfigOf, type PayPeriod } from '@/features/payroll/model/work-time';
+import { localMidnight, payPeriodConfigOf, type PayPeriod } from '@chulgeunkok/domain/payroll/model/work-time';
 import { resolvePeriod } from '@/features/payroll/server/period-attendances';
 import { canAccessVerified, requireMembership } from '@/server/auth/require-membership';
 import { ApiError } from '@/server/http/api-error';
 
-import type { MyPayslipListItemDto, PayslipDetailDto, PayslipListDto, PayslipListItemDto } from '../model/payslip-types';
+import type { MyPayslipListItemDto, PayslipDetailDto, PayslipListDto, PayslipListItemDto } from '@chulgeunkok/domain/payslip/model/payslip-types';
 
 import { syncPeriodPayslips, toDateColumn, toLineDraft } from './payslip-sync-service';
 

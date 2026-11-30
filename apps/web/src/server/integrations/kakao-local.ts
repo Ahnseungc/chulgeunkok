@@ -1,7 +1,7 @@
 import { withTimeout } from 'es-toolkit';
 import { z } from 'zod';
 
-import type { PlaceDto } from '@/features/store/model/place-types';
+import type { PlaceDto } from '@chulgeunkok/domain/store/model/place-types';
 import { ApiError } from '@/server/http/api-error';
 
 import { assertDevFallbackAllowed } from './dev-fallback';

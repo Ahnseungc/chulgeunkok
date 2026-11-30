@@ -5,9 +5,9 @@ import { ActionButton, Text } from '@seed-design/react';
 import { AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 
-import { PHONE_VERIFICATION_REQUIRED } from '@/features/auth/model/after-login';
+import { PHONE_VERIFICATION_REQUIRED } from '@chulgeunkok/domain/auth/model/after-login';
 import PhoneVerificationPrompt from '@/features/auth/ui/PhoneVerificationPrompt';
-import { formatDuration } from '@/shared/lib/format-time';
+import { formatDuration } from '@chulgeunkok/domain/common/format-time';
 import { useApiResource } from '@/shared/lib/useApiResource';
 import { CardStaggerList } from '@/shared/motion/CardStaggerList';
 import { ExpandFadeReveal } from '@/shared/motion/ExpandFadeReveal';
@@ -25,7 +25,7 @@ import {
   formatWon as won,
   type PayrollMemberDto,
   type PayrollPreviewDto,
-} from '../model/payroll-types';
+} from '@chulgeunkok/domain/payroll/model/payroll-types';
 import { AppLink } from '@/shared/ui/AppLink';
 import ScreenHeader from '@/shared/ui/ScreenHeader';
 

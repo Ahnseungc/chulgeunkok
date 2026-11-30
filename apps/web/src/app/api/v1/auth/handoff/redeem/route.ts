@@ -1,4 +1,4 @@
-import { RedeemHandoffBody } from '@/features/auth/schema';
+import { RedeemHandoffBody } from '@chulgeunkok/domain/auth/schema';
 import { redeemHandoffCode } from '@/features/auth/server/handoff-service';
 import { db } from '@/server/db';
 import { defineRoute } from '@/server/http/define-route';

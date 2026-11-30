@@ -2,7 +2,7 @@ import type { Membership, PrismaClient } from '@chulgeunkok/db';
 
 import { findHeadcountBand } from '@/features/labor/server/labor-context';
 import { OPEN_REVIEW_STATUSES } from '@/features/labor/server/review-service';
-import { reviewPresentation } from '@/features/labor/model/review-copy';
+import { reviewPresentation } from '@chulgeunkok/domain/labor/model/review-copy';
 import {
   getStorePayPeriod,
   localMidnight,
@@ -11,13 +11,13 @@ import {
   summarizePeriod,
   toLocalDate,
   type PayPeriodConfig,
-} from '@/features/payroll/model/work-time';
+} from '@chulgeunkok/domain/payroll/model/work-time';
 import { loadPeriodWithAllowances } from '@/features/payroll/server/allowance-service';
 import { loadHeadcountEstimate } from '@/features/store/server/headcount-estimate-service';
 import { canAccessStore } from '@/server/auth/access';
 import { canAccessVerified, requireMembership } from '@/server/auth/require-membership';
 
-import type { DashboardDto } from '../model/dashboard-types';
+import type { DashboardDto } from '@chulgeunkok/domain/dashboard/model/dashboard-types';
 
 const MINUTE_MS = 60_000;
 
