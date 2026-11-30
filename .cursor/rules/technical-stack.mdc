@@ -1,5 +1,5 @@
 ---
-description: 출근콕 기술 스택·버전·도구 (pnpm 모노레포, Next 15, React 19, Seed Design, Prisma+PGlite, Zod, vitest, Expo)
+description: 출근콕 기술 스택·버전·도구 (pnpm 모노레포, Next 15, React 19, NestJS 11, Seed Design, Prisma+PGlite, Zod, vitest, Expo)
 alwaysApply: true
 ---
 
@@ -9,10 +9,10 @@ alwaysApply: true
 
 ## 1. 공통
 
-- **패키지 매니저**: pnpm 워크스페이스 (`pnpm-workspace.yaml`). 패키지 지정은 `pnpm --filter @chulgeunkok/<web|mobile|db|app-bridge> ...`
+- **패키지 매니저**: pnpm 워크스페이스 (`pnpm-workspace.yaml`). 패키지 지정은 `pnpm --filter @chulgeunkok/<web|api|mobile|db|domain|app-bridge> ...`
 - **언어**: TypeScript 5 (`strict`, `noUncheckedIndexedAccess`)
 - **검증**: Zod 3
-- **테스트**: vitest 3 (`apps/web`, `packages/app-bridge`)
+- **테스트**: vitest 3 (`apps/web`, `apps/api`, `packages/domain`, `packages/app-bridge`)
 - **린트/포맷 도구 없음** — 기존 코드 스타일을 따른다 (`code-style.mdc`)
 
 ## 2. apps/web
@@ -25,25 +25,36 @@ alwaysApply: true
 | 데이터 | `apiFetch` + `useApiResource` (자체 훅). **TanStack Query·Zustand·react-hook-form 없음** |
 | 모션 | framer-motion — 공용은 `src/shared/motion/` (`animation-reuse-first.mdc`) |
 | 유틸 | `es-toolkit` (`debounce`, `delay`, `withTimeout`), `qrcode` |
-| 시간 | `Intl.DateTimeFormat` + 매장 시간대 (`shared/lib/format-time.ts`, `features/payroll/model/work-time.ts`). 다른 시간대 지원 시 `@date-fns/tz` 로 바꾼다는 `ponytail` 메모가 있다 |
-| 서버 | Route Handler + `defineRoute`, Prisma (`@chulgeunkok/db`) |
+| 시간 | `Intl.DateTimeFormat` + 매장 시간대 (`packages/domain/src/common/format-time.ts`, `payroll/model/work-time.ts`). 다른 시간대 지원 시 `@date-fns/tz` 로 바꾼다는 `ponytail` 메모가 있다 |
+| API 호출 | `/api/*`·`/auth/restore` 는 `next.config.ts` rewrites 로 `API_ORIGIN`(api) 에 넘긴다. 서버 로직 없음 |
 
-## 3. packages
+## 3. apps/api
+
+| 영역 | 사용 |
+|------|------|
+| 프레임워크 | NestJS 11 + Express (`@nestjs/platform-express`), 포트 3021 |
+| 빌드·실행 | dev `tsx watch`, build `tsup`, start `node dist/main.js`. esbuild 계열이라 `emitDecoratorMetadata` 가 없다 → 생성자 주입은 `@Inject(토큰)` 명시 |
+| 검증 | Zod 3 — `@ZodBody`/`@ZodQuery` (`class-validator` 안 씀) |
+| DB | Prisma (`@chulgeunkok/db`), Nest DI 토큰은 `DB` 하나 |
+| 테스트 | vitest 3 + `@nestjs/testing` + supertest, PGlite (`createTestApp`) |
+
+## 4. packages
 
 - `@chulgeunkok/db`: Prisma 6, 로컬·테스트는 PGlite (`createDbClient`, `@chulgeunkok/db/testing` 의 `createTestDb`). 확장 `btree_gist` 필요.
+- `@chulgeunkok/domain`: web·api 공용 Zod 스키마·DTO·순수 규칙·`error-codes`. 빌드 없이 소스를 그대로 쓴다 (web 은 `transpilePackages`, api 는 tsup 번들).
 - `@chulgeunkok/app-bridge`: 웹 ↔ 앱 메시지 Zod 스키마, `toAppPath`.
 
-## 4. apps/mobile
+## 5. apps/mobile
 
 - Expo SDK 58, React Native 0.88, `react-native-webview`, `expo-camera`(QR), `expo-secure-store`(기기 토큰), `expo-linking`(딥링크).
 - 화면은 전부 웹. 네이티브는 셸 역할만 (`webview-shell.mdc`).
 
-## 5. 명령 (루트)
+## 6. 명령 (루트)
 
 | 명령 | 내용 |
 |------|------|
-| `pnpm dev` | 웹 dev 서버 |
-| `pnpm build` | 웹 `next build` |
+| `pnpm dev` | web(3020)·api(3021) dev 서버를 같이 |
+| `pnpm build` | web `next build` + api `tsup` |
 | `pnpm typecheck` | 모든 패키지 `tsc --noEmit` |
 | `pnpm test` | 모든 패키지 vitest |
 | `pnpm db:dev` | PGlite 개발 DB + 데모 데이터 (dev 서버를 끈 상태에서) |

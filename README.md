@@ -31,7 +31,7 @@
 ### 시스템 구조도
 
 <p align="center">
-  <img src="docs/readme/architecture.png" width="100%" alt="시스템 구조도. RN 셸이 WebView 로 Next.js 화면을 띄우고, 화면·API·배치가 src/features 를 거쳐 PostgreSQL 과 FCM·카카오·국세청에 닿는다" />
+  <img src="docs/readme/architecture.png" width="100%" alt="시스템 구조도. RN 셸이 WebView 로 Next.js 화면을 띄우고, web 이 /api 를 NestJS api 로 넘기면 컨트롤러·배치가 features/*/server 를 거쳐 PostgreSQL 과 FCM·카카오·국세청에 닿는다" />
 </p>
 
 | 브릿지 메시지 | 방향 | 용도 |
@@ -47,14 +47,20 @@
 ```
 chulgeunkok/
 ├─ apps/
-│  ├─ web/                     Next.js 15 · React 19 — 화면 + API + 배치
+│  ├─ web/                     Next.js 15 · React 19 — 화면만 (포트 3020), /api·/auth/restore 는 api 로 rewrites
 │  │  └─ src/
-│  │     ├─ app/               라우트 (me·owner·invite·p·api/v1·api/internal)
-│  │     ├─ features/<도메인>/  schema.ts(zod) · server/ · ui/
+│  │     ├─ app/               라우트 (me·owner·invite·p)
+│  │     ├─ features/<도메인>/  ui/
 │  │     └─ shared/
+│  ├─ api/                     NestJS 11 — /api/v1 + 배치 (포트 3021)
+│  │  └─ src/
+│  │     ├─ features/<도메인>/  *.controller.ts · *.module.ts · server/ (서비스)
+│  │     ├─ jobs/              /api/internal/jobs (CRON_SECRET)
+│  │     └─ server/            세션·크론 가드, ApiError, 외부 연동
 │  └─ mobile/                  Expo 58 · RN 0.88 — WebView 셸, 스캐너·위치·푸시·파일
 ├─ packages/
 │  ├─ db/                      Prisma 스키마 · 마이그레이션 · 제약 검증 스크립트
+│  ├─ domain/                  web·api 공용 zod 스키마 · model · 에러 코드
 │  └─ app-bridge/              웹 ↔ 앱 메시지 타입 (zod)
 └─ docs/                       PRD v0.4 · 도메인별 스펙 (docs/specs/*)
 ```
@@ -114,7 +120,7 @@ QR 카드 PDF·PNG 받기는 웹 `SAVE_FILE` 브릿지로 앱에 파일을 넘�
 
 ## 배치
 
-`/api/internal/jobs/[job]` 를 `Authorization: Bearer $CRON_SECRET` 로 호출한다. 스케줄러(KST 기준)는 레포 밖에서 건다. 레포에는 vercel.json 크론 설정이 없다.
+`/api/internal/jobs/[job]` 를 api 서버(`apps/api`)에 `Authorization: Bearer $CRON_SECRET` 로 호출한다. web 의 rewrites 를 거치지 않고 Nest 를 직접 불러도 된다. 스케줄러(KST 기준)는 레포 밖에서 건다. 레포에는 vercel.json 크론 설정이 없다.
 
 | job | 시각 | 내용 |
 | --- | --- | --- |
@@ -122,11 +128,17 @@ QR 카드 PDF·PNG 받기는 웹 `SAVE_FILE` 브릿지로 앱에 파일을 넘�
 | `payslip-drafts` | 매일 06:10 (UTC cron `10 21 * * *`) | 끝난 최근 3개 정산 기간 임금명세서 초안·정정본, `daily-reviews` 뒤에 돈다 |
 | `shift-reminders` | 5분마다 (`*/5 * * * *`) | 출근·퇴근 10분 전·정시 푸시 (docs/specs/notifications) |
 
-## 환경 변수 (임금명세서 푸시)
+## 실행
 
-- `PUSH_PROVIDER` (web): `dev`(로그만) | `fcm`. 기본 `dev`.
-- `FIREBASE_SERVICE_ACCOUNT` (web): `fcm`일 때 서비스 계정 JSON 한 줄. 시크릿.
+`pnpm dev` 가 web(3020)과 api(3021) 두 서버를 같이 띄운다. 브라우저·앱은 web 만 본다. web 은 `/api/*` 와 `/auth/restore` 를 api 로 넘긴다.
+
+## 환경 변수
+
+- `API_ORIGIN` (web, `apps/web/.env.example`): api 출처. 기본 `http://localhost:3021`. `next.config.ts` rewrites 가 읽고 `next build` 때 굳는다.
+- `APP_ORIGIN` (api): 화면 출처. QR·초대 링크·리다이렉트 기준. production 에서 없으면 api 가 기동하지 않는다. 개발 기본 `http://localhost:3020`.
+- `PUSH_PROVIDER` (api): `dev`(로그만) | `fcm`. 기본 `dev`.
+- `FIREBASE_SERVICE_ACCOUNT` (api): `fcm`일 때 서비스 계정 JSON 한 줄. 시크릿.
 - `GOOGLE_SERVICES_JSON`, `GOOGLE_SERVICE_INFO_PLIST` (앱 빌드): 위 "앱 푸시 (FCM)" 참고.
-- `QR_TOKEN_ENC_KEY` (web, QR 카드): QR 원문 암호화 키(AES-256-GCM, 32바이트 base64). `openssl rand -base64 32` 로 만든다. production 필수이며 없으면 QR 발급이 `INTERNAL` 로 실패한다. 잃어버리거나 바꾸면 저장된 암호문을 못 풀어 모든 매장이 QR을 재발급해야 한다. 시크릿.
+- `QR_TOKEN_ENC_KEY` (api, QR 카드): QR 원문 암호화 키(AES-256-GCM, 32바이트 base64). `openssl rand -base64 32` 로 만든다. production 필수이며 없으면 QR 발급이 `INTERNAL` 로 실패한다. 잃어버리거나 바꾸면 저장된 암호문을 못 풀어 모든 매장이 QR을 재발급해야 한다. 시크릿.
 
-값 예시는 `apps/web/.env.example`.
+api 변수의 값 예시는 `apps/api/.env.example`, web 은 `apps/web/.env.example`.

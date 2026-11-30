@@ -3,7 +3,7 @@
 QR 기반 소규모 매장 근태관리 SaaS. 코드를 작성·수정·리뷰할 때 `.cursor/rules/` 규칙과 `.cursor/skills/` 스킬을 참조한다.
 
 - 개요·실행: [README.md](README.md) · 스펙(정본): [docs/specs/README.md](docs/specs/README.md) · PRD: [docs/prd-v0.4.md](docs/prd-v0.4.md)
-- 구조: pnpm 모노레포 — `apps/web`(Next.js 15 + Seed Design, 화면 + `/api/v1`), `apps/mobile`(Expo RN WebView 셸), `packages/db`(Prisma + PGlite), `packages/app-bridge`(웹 ↔ 앱 Zod 계약)
+- 구조: pnpm 모노레포 — `apps/web`(Next.js 15 + Seed Design, 화면만·3020, `/api/*` 는 rewrites 로 api 에), `apps/api`(NestJS 11, `/api/v1` + 배치·3021), `apps/mobile`(Expo RN WebView 셸), `packages/db`(Prisma + PGlite), `packages/domain`(web·api 공용 Zod 스키마·model·에러 코드), `packages/app-bridge`(웹 ↔ 앱 Zod 계약)
 
 ## 필수 참조 규칙 (작업 전 확인)
 
@@ -11,12 +11,12 @@ QR 기반 소규모 매장 근태관리 SaaS. 코드를 작성·수정·리뷰�
 |------|------|
 | `ponytail.mdc` | **모든 코드 작성 전 필수** — YAGNI·재사용·최소 diff. 스킬: `.cursor/skills/ponytail/SKILL.md` |
 | `technical-stack.mdc` | 스택·버전·루트 명령 (`pnpm dev`/`build`/`typecheck`/`test`/`db:*`) |
-| `project-architecture.mdc` | `app` → `features/<domain>/{ui,server,model,schema.ts}` → `shared`/`server` 계층 |
+| `project-architecture.mdc` | web `app` → `features/<domain>/ui` → `shared`, api 컨트롤러 → `features/<domain>/server`, 공용은 `packages/domain` |
 | `code-style.mdc` | 포맷(lint·prettier 없음, 기존 코드 기준), import 순서, React·TS 관례 |
 | `naming-types.mdc` | 파일·식별자 네이밍, DTO·스키마 타입 위치 |
 | `clean-code-quality.mdc` | 이름·매직 넘버·함수 크기/인자·조건 Depth≤2, 완료 전 `pnpm typecheck`/`pnpm test` |
 | `exception-handling.mdc` | 서버 `ApiError` → `defineRoute` → `ApiRequestError` → 인라인 `role="alert"`. 빈 catch 금지 |
-| `api-routes.mdc` | `/api/v1` Route Handler(`defineRoute`)·서비스(`(db, input)`, `requireMembership`)·`error-codes.ts` |
+| `api-routes.mdc` | `/api/v1` Nest 컨트롤러(`ZodBody`/`ZodQuery`·`@Public`·`@HttpCode(200)`)·서비스(`(db, input)`, `requireMembership`)·`error-codes.ts` |
 | `zod-validation-first.mdc` | body·query·외부 응답·앱 메시지는 Zod 통과 값만 |
 | `state-data-management.mdc` | `apiFetch`·`useApiResource`·`usePolling`·도메인 훅 (TanStack Query 없음) |
 | `error-loading.mdc` | 로딩·에러·빈 상태 인라인 패턴 (`error.tsx`·토스트·스켈레톤 없음) |
@@ -29,9 +29,9 @@ QR 기반 소규모 매장 근태관리 SaaS. 코드를 작성·수정·리뷰�
 | `webview-shell.mdc` | RN WebView 셸 — app-bridge 메시지·handoff, safe-area 1회, in-flow 하단 CTA·키보드 |
 | `animation-reuse-first.mdc` | 모션은 `apps/web/src/shared/motion/` 먼저, 없을 때만 신규 |
 | `framer-motion-interaction.mdc` | framer-motion 타이밍·패턴·`useReducedMotion` |
-| `testing.mdc` | vitest, 대상 옆 `*.test.ts(x)`, 서비스는 `createTestDb()`(PGlite), 렌더는 jsdom + RTL |
+| `testing.mdc` | vitest, 대상 옆 `*.test.ts(x)`, 서비스는 `createTestDb()`(PGlite), 컨트롤러는 `createTestApp()` e2e, 렌더는 jsdom + RTL |
 | `docs-spec-by-feature.mdc` | `docs/specs/<domain>/README.md` 정본, 동작 변경 시 같은 커밋에서 갱신 |
-| `security-env.mdc` | 서버 전용 env·`.env.example`, `DEV_AUTH`·`CRON_SECRET`, 토큰 해시, WebView 신뢰 경계 |
+| `security-env.mdc` | 서버 전용 env·`.env.example`, `DEV_AUTH`·`APP_ORIGIN`(필수)·`trust proxy` 끔·`CRON_SECRET`, 토큰 해시, WebView 신뢰 경계 |
 | `a11y-seo.mdc` | 시맨틱 HTML, `aria-*`, `role="alert"`, alt, 줌 허용 |
 | `performance.mdc` | `next/image`, 번들·폴링·쿼리 기본값 |
 | `figma-mcp.mdc` | Figma URL 이 주어질 때만 — 로컬 Dev Mode MCP 우선, Seed 토큰 매핑, 스크린샷 대조 |
@@ -64,12 +64,13 @@ QR 기반 소규모 매장 근태관리 SaaS. 코드를 작성·수정·리뷰�
 ## 핵심 요약
 
 ### 명령 (루트)
-- `pnpm dev` · `pnpm build` · `pnpm typecheck` · `pnpm test` · `pnpm db:dev` · `pnpm db:verify`
+- `pnpm dev`(web 3020 + api 3021 동시) · `pnpm build` · `pnpm typecheck` · `pnpm test` · `pnpm db:dev` · `pnpm db:verify`
 - 린트 스크립트 없음. 완료 전 `pnpm typecheck` + 관련 `pnpm test` 필수
 
 ### 아키텍처
 - `page.tsx` 는 서버 컴포넌트, `features/<domain>/ui/*Screen` 하나를 그린다
-- API: `app/api/v1/**/route.ts` = `defineRoute` + `features/<domain>/server/*-service.ts`
+- API 는 `apps/api`: `features/<domain>/*.controller.ts` (`@ZodBody`/`@ZodQuery` + 서비스 호출) + `server/*-service.ts`. web 은 `/api/*` 를 rewrites 로 넘길 뿐
+- web·api 공용 스키마·DTO·순수 규칙·에러 코드는 `packages/domain`
 - 클라이언트 데이터: `apiFetch` / `useApiResource` → 도메인 훅 → 화면
 - 매장 하위 화면은 `OwnerStackApp` 스택. 링크는 `AppLink`/`AppBackLink`
 - 스펙(`docs/specs`)이 정본. 동작이 바뀌면 스펙도 같이

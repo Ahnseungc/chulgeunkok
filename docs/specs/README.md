@@ -44,7 +44,7 @@
 
 ### 2.3 API 공통
 
-- 경로 `/api/v1`. Next.js Route Handler.
+- 경로 `/api/v1`. NestJS(`apps/api`) 컨트롤러. 웹(`apps/web`)은 `/api/*` 를 rewrites 로 넘긴다.
 - 요청 body·query는 Zod로 검증. 실패 시 `400 VALIDATION_FAILED`.
 - 응답 실패 포맷:
 
