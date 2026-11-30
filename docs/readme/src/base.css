@@ -1,0 +1,78 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+:root {
+  --bg: #f5f1ec;
+  --card: #ffffff;
+  --ink: #1b1b1f;
+  --sub: #6d6a66;
+  --line: #d9d3cc;
+  --kok: #f04a33;
+  --kok-soft: #fde4de;
+  --auth: #4c6ef5;
+  --store: #f04a33;
+  --terms: #e8890c;
+  --att: #12a150;
+  --labor: #8b5cf6;
+  --pay: #0e9aa7;
+  --etc: #9a948d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { background: transparent; }
+
+body {
+  width: 1200px;
+  font-family: 'Pretendard', -apple-system, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+.sheet {
+  background: var(--bg);
+  border-radius: 40px;
+  padding: 64px 64px 56px;
+  overflow: hidden;
+  min-height: 100vh;
+}
+
+.head { margin-bottom: 40px; }
+.num { font-size: 18px; font-weight: 700; letter-spacing: 2px; color: var(--sub); }
+.tag {
+  display: inline-block; margin-top: 14px; padding: 7px 14px; border-radius: 999px;
+  background: var(--kok-soft); color: var(--kok); font-size: 16px; font-weight: 700;
+}
+.title { margin-top: 16px; font-size: 44px; font-weight: 800; letter-spacing: -1.2px; line-height: 1.2; }
+.desc { margin-top: 14px; font-size: 18px; color: var(--sub); line-height: 1.6; }
+
+/* 다이어그램 */
+.stage { position: relative; }
+.stage svg.wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 0; }
+.node {
+  position: absolute; z-index: 1; background: var(--card); border-radius: 14px;
+  border: 1.5px solid var(--line); box-shadow: 0 2px 0 rgba(0,0,0,0.03);
+  padding: 10px 14px; display: flex; flex-direction: column; justify-content: center; gap: 3px;
+}
+.node b { font-size: 16px; font-weight: 700; letter-spacing: -0.2px; }
+.node span { font-size: 13px; color: var(--sub); }
+.node.dot b::before {
+  content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--c, var(--etc)); margin-right: 7px; vertical-align: 2px;
+}
+.group {
+  position: absolute; z-index: 0; border-radius: 22px; border: 1.5px dashed #cfc7bd;
+  background: rgba(255,255,255,0.35);
+}
+.group > i {
+  position: absolute; top: -12px; left: 18px; padding: 2px 10px; border-radius: 8px;
+  background: var(--bg); font-style: normal; font-size: 14px; font-weight: 700; color: var(--sub);
+}
+.wire-label {
+  position: absolute; z-index: 2; transform: translate(-50%, -50%);
+  padding: 3px 9px; border-radius: 8px; background: var(--bg);
+  font-size: 12.5px; font-weight: 600; color: var(--sub); white-space: nowrap;
+}
+
+.legend { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 28px; font-size: 14px; color: var(--sub); }
+.legend em { font-style: normal; display: inline-flex; align-items: center; gap: 7px; }
+.legend em::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }

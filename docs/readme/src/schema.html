@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>출근콕 테이블 정의</title>
+<link rel="stylesheet" href="base.css" />
+<style>
+  .grid { columns: 2; column-gap: 24px; }
+  .card {
+    break-inside: avoid; margin-bottom: 20px; background: var(--card); border-radius: 16px;
+    border: 1.5px solid var(--line); overflow: hidden;
+  }
+  .card header { padding: 18px 20px 12px; border-top: 4px solid var(--c); }
+  .card header b { font-size: 22px; font-weight: 800; letter-spacing: -0.2px; }
+  .card header span { display: block; margin-top: 3px; font-size: 16px; color: var(--sub); }
+  .card table { width: 100%; border-collapse: collapse; font-size: 16px; }
+  .card td { padding: 8px 20px; border-top: 1px solid #f0ece7; vertical-align: top; }
+  .card td:first-child { font-weight: 600; white-space: nowrap; width: 1%; padding-right: 8px; }
+  .card td:last-child { color: var(--sub); }
+  .k { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 6px; font-size: 12px; font-weight: 800; vertical-align: 1px; }
+  .k.pk { background: #1b1b1f; color: #fff; }
+  .k.fk { background: #ece7e1; color: #5d5852; }
+  .k.uk { background: #fde4de; color: var(--kok); }
+  .rule { padding: 12px 20px 14px; background: #faf8f5; border-top: 1px solid #f0ece7; font-size: 16px; color: var(--ink); line-height: 1.5; }
+  .rule::before { content: '규칙 '; font-weight: 800; color: var(--c); }
+</style>
+</head>
+<body data-height-1="2490" data-height-2="1500" data-height-3="1440">
+<div class="sheet">
+  <div class="head">
+    <div class="num" id="num"></div>
+    <div class="tag" id="tag"></div>
+    <div class="title" id="title"></div>
+    <div class="desc">시각은 모두 UTC timestamptz, 날짜 계산은 매장 시간대 기준이에요. 금액은 원 단위 정수로 저장해요.</div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<script type="module">
+  // [이름, 설명, 도메인색, [[컬럼, 키, 설명]], 규칙]
+  const T = [
+    ['User', '사람', 'auth', [['id', 'pk'], ['name'], ['phone', 'uk', 'E.164'], ['email', 'uk'], ['kakaoId', 'uk']], '휴대폰·이메일·카카오 중 하나로 식별'],
+    ['DeviceCredential', '등록 기기 = 세션', 'auth', [['userId', 'fk'], ['tokenHash', 'uk', 'SHA-256'], ['userAgent'], ['revokedAt']], '원문 토큰은 HttpOnly 쿠키에만'],
+    ['DeviceHandoffCode', '웹 → 앱 세션 교환 코드', 'auth', [['userId', 'fk'], ['codeHash', 'uk'], ['expiresAt'], ['usedAt', '', '1회 사용']], '원문 저장 금지'],
+    ['PushToken', '기기별 FCM 토큰', 'auth', [['deviceCredentialId', 'fk', '기기당 1개'], ['userId', 'fk'], ['token', 'uk'], ['platform', '', 'ios · android']], '기기 삭제 시 함께 삭제'],
+    ['OtpCode', '휴대폰 인증번호', 'etc', [['phone', '', 'E.164'], ['codeHash'], ['attempts'], ['expiresAt · consumedAt']], '5회 넘게 틀리면 폐기'],
+    ['Store', '매장', 'store', [['timezone', '', 'IANA, 기본 Asia/Seoul'], ['payPeriodStartDay', '', '정산 시작일 1~28'], ['payDay', '', '지급일 1~31'], ['businessNumber', '', '사업자번호 10자리'], ['placeProvider · placeId', '', '카카오 장소'], ['status', '', 'ACTIVE · SUSPENDED · CLOSED']], '정산 시작일 변경은 다음 기간부터 · 운영 중 매장끼리 장소 중복 금지'],
+    ['Membership', '매장 ↔ 사람', 'kok', [['storeId · userId', 'fk', '쌍 유니크'], ['role', '', 'OWNER · MANAGER · EMPLOYEE'], ['permissions', '', '급여 조회 · 근로조건 수정 위임'], ['status', '', 'ACTIVE · INACTIVE'], ['leftAt', '', '보관 3년 기산점']], '퇴사해도 기록 유지, 과금만 제외'],
+    ['MembershipEvent', '역할·권한·퇴사 이력', 'labor', [['membershipId', 'fk'], ['actorId', 'fk'], ['type', '', '역할 · 권한 · 퇴사 · 복귀'], ['before · after', '', 'JSON']], '추가만, 수정 금지'],
+    ['StoreQrToken', '출퇴근 QR 토큰', 'store', [['storeId', 'fk'], ['tokenHash', 'uk', 'SHA-256'], ['tokenCiphertext', '', 'AES-256-GCM 재조회용'], ['revokedAt']], '매장당 활성 토큰 1개'],
+    ['StoreQrDesign', 'QR 카드 디자인', 'store', [['storeId', 'pk', 'Store 1:1'], ['layout', '', 'STAND · STICKER'], ['color · title · message'], ['logo', '', 'PNG·JPEG 200KB 이하']], 'QR 재발급해도 그대로'],
+    ['StoreInvitation', '직원 초대·기기 재등록', 'store', [['storeId', 'fk'], ['tokenHash', 'uk'], ['kind', '', 'JOIN · REREGISTER'], ['memberId', 'fk', '재등록 대상'], ['expiresAt · acceptedAt']], 'REREGISTER면 대상 Membership 필수'],
+    ['StoreHeadcountDeclaration', '사업장 규모 신고', 'store', [['storeId', 'fk'], ['band', '', '5인 미만 · 5인 이상 · 모름'], ['effectiveFrom', '', '매장 날짜']], '등록 직원 수를 상시근로자 수로 보지 않음'],
+    ['Subscription', '구독', 'store', [['storeId', 'fk'], ['plan', '', 'PILOT · BASIC'], ['status'], ['billedActiveMembers', '', '청구 시 확정']], '출근 기록 있는 인원만 과금'],
+    ['EmploymentTerms', '근로조건 버전', 'terms', [['membershipId', 'fk'], ['version', '', '직원별 유니크'], ['effectiveFrom ~ effectiveTo', '', '끝 미포함'], ['hourlyWage', '', '원'], ['weeklyHolidayWeekday', '', '0=일 ~ 6=토'], ['deductionType', '', '없음 · 3.3% · 4대보험']], '버전 불변, 수정은 새 버전 · 기간 겹침 금지'],
+    ['EmploymentTermsSchedule', '요일별 소정 근무', 'terms', [['termsId', 'fk'], ['weekday', '', '0~6'], ['startMinute', '', '자정 기준 분'], ['workMinutes · breakMinutes']], '하루 1구간, 자정 넘김 허용'],
+    ['Attendance', '근무 1건', 'att', [['storeId · membershipId', 'fk'], ['termsId', 'fk', '출근 시각의 근로조건'], ['clockInAt · clockOutAt'], ['status', '', 'OPEN · CLOSED · 퇴근 누락 · 무효'], ['clockInOutsideArea', '', '표시만, 차단 안 함'], ['breakWaived', '', '휴게 못 함 승인']], '직원당 근무 중 1건 · 퇴근 > 출근'],
+    ['AttendanceBreak', '실제 휴게', 'att', [['attendanceId', 'fk'], ['startAt · endAt']], '근무당 열린 휴게 1개'],
+    ['CorrectionRequest', '정정 요청', 'att', [['attendanceId', 'fk'], ['requesterId · decidedById', 'fk'], ['type', '', '시각 · 휴게 못 함 · 퇴근 누락'], ['proposedClockIn/OutAt'], ['status', '', '대기 · 승인 · 반려 · 취소']], '근무당 대기 요청 1개'],
+    ['AttendanceRevision', '근태 변경 감사 로그', 'att', [['attendanceId', 'fk'], ['actorId', 'fk'], ['before · after', '', 'JSON'], ['correctionRequestId', 'fk', '승인 근거']], '승인·직접 수정 모두 기록, 추가만'],
+    ['IdempotencyKey', '출퇴근 재시도', 'etc', [['userId · key', 'uk'], ['requestHash'], ['responseStatus · responseBody'], ['expiresAt', '', '24시간']], '같은 키에 다른 body면 422'],
+    ['LaborReview', '노무 의무 안내', 'labor', [['membershipId', 'fk'], ['type', '', '최저임금 · 휴게 · 주휴 · 연장 · 야간 …'], ['status', '', '열림 · 확인 · 해소 · 대체'], ['sourceType · sourceId', '', '다형 참조, FK 없음'], ['ruleVersion']], '같은 사유·규칙 버전은 1행'],
+    ['LaborRuleSet', '노무 규칙 데이터', 'etc', [['version', 'uk', '"2026.1"'], ['effectiveFrom'], ['minimumHourlyWage', '', '원'], ['rules', '', 'JSON']], '최저임금·가산 비율 하드코딩 금지'],
+    ['ShiftReminder', '출퇴근 알림 기록', 'labor', [['membershipId', 'fk'], ['kind', '', '출근·퇴근 10분 전 · 정시'], ['scheduledAt · sentAt']], '(직원, 종류, 시각) 유니크로 중복 발송 차단'],
+    ['Payslip', '임금명세서', 'pay', [['storeId · membershipId', 'fk'], ['periodStart · periodEnd', '', '끝 미포함'], ['version', '', '1 = 최초, 2~ 정정본'], ['status', '', 'DRAFT · SENT · SUPERSEDED'], ['employeeName · employeeNumber', '', '보낼 때 스냅숏'], ['grossPay · totalDeduction · netPay']], '보낸 뒤 불변 · 기간당 초안 1개'],
+    ['PayslipLine', '지급·공제 항목', 'pay', [['payslipId', 'fk'], ['kind', '', 'EARNING · DEDUCTION'], ['code · label · basis'], ['calculatedAmount', '', '시스템 계산값'], ['amount', '', '최종 금액']], '금액을 고치면 사유 필수'],
+  ];
+  const KEY = { pk: 'PK', fk: 'FK', uk: 'UK' };
+  // ?part=1|2|3 — 한 장에 다 넣으면 README 폭에서 글씨가 너무 작아 도메인별로 나눈다
+  const PARTS = {
+    1: { tag: '사용자·인증 · 매장', title: '누가, 어느 매장에', names: ['User', 'DeviceCredential', 'DeviceHandoffCode', 'PushToken', 'OtpCode', 'Store', 'Membership', 'MembershipEvent', 'StoreQrToken', 'StoreQrDesign', 'StoreInvitation', 'StoreHeadcountDeclaration', 'Subscription'] },
+    2: { tag: '근로조건 · 근태', title: '언제, 어떤 조건으로 일했나', names: ['EmploymentTerms', 'EmploymentTermsSchedule', 'Attendance', 'AttendanceBreak', 'CorrectionRequest', 'AttendanceRevision', 'IdempotencyKey'] },
+    3: { tag: '노무 · 알림 · 임금명세서', title: '무엇을 안내하고 얼마를 주나', names: ['LaborReview', 'LaborRuleSet', 'ShiftReminder', 'Payslip', 'PayslipLine'] },
+  };
+  const partNo = new URLSearchParams(location.search).get('part') ?? '1';
+  const part = PARTS[partNo];
+  document.getElementById('num').textContent = `SCHEMA ${partNo} / 3`;
+  document.getElementById('tag').textContent = part.tag;
+  document.getElementById('title').textContent = part.title;
+  document.getElementById('grid').innerHTML = T.filter(([name]) => part.names.includes(name)).map(([name, desc, c, cols, rule]) => `
+    <section class="card" style="--c:var(--${c})">
+      <header><b>${name}</b><span>${desc}</span></header>
+      <table>${cols.map(([col, key = '', note = '']) => `
+        <tr><td>${col}${key ? `<span class="k ${key}">${KEY[key]}</span>` : ''}</td><td>${note}</td></tr>`).join('')}
+      </table>
+      <div class="rule">${rule}</div>
+    </section>`).join('');
+  await document.fonts.ready;
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>
