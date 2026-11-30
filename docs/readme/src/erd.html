@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>출근콕 ERD</title>
+<link rel="stylesheet" href="base.css" />
+<style>
+  .stage { height: 800px; margin-top: 10px; }
+  .node { width: 196px; height: 62px; }
+  .node b { white-space: nowrap; font-size: 15.5px; }
+  .node.hub { border: 2px solid var(--kok); background: #fff7f5; }
+  .node.hub b { color: var(--kok); }
+  .node.solo { background: transparent; border-style: dashed; }
+  .note { margin-top: 18px; font-size: 14px; color: var(--sub); line-height: 1.6; }
+  .legend .crow::before, .legend .dash::before { border-radius: 0; height: 0; width: 26px; background: none; }
+  .legend .crow::before { border-top: 2px solid #b8b0a6; }
+  .legend .dash::before { border-top: 2px dashed #b8b0a6; }
+</style>
+</head>
+<body data-height="1200">
+<div class="sheet">
+  <div class="head">
+    <div class="num">ERD</div>
+    <div class="tag">데이터 모델 · 25개 테이블</div>
+    <div class="title">모든 기록은 Membership에 붙어요</div>
+    <div class="desc">사람(User)과 매장(Store)을 잇는 Membership이 중심이에요. 근로조건·근무·노무 안내·명세서·알림이 모두 직원 단위로 쌓여요.</div>
+  </div>
+
+  <div class="stage" id="stage">
+    <!-- 매장 -->
+    <div class="node dot" id="StoreQrToken" style="--c:var(--store);left:0;top:0"><b>StoreQrToken</b><span>출퇴근 QR 토큰</span></div>
+    <div class="node dot" id="StoreQrDesign" style="--c:var(--store);left:219px;top:0"><b>StoreQrDesign</b><span>QR 카드 디자인</span></div>
+    <div class="node dot" id="StoreInvitation" style="--c:var(--store);left:438px;top:0"><b>StoreInvitation</b><span>직원 초대·재등록</span></div>
+    <div class="node dot" id="Headcount" style="--c:var(--store);left:657px;top:0"><b>StoreHeadcount…</b><span>사업장 규모 신고</span></div>
+    <div class="node dot" id="Subscription" style="--c:var(--store);left:876px;top:0"><b>Subscription</b><span>구독</span></div>
+    <div class="node dot" id="Store" style="--c:var(--store);left:438px;top:140px"><b>Store</b><span>매장</span></div>
+
+    <!-- 사용자·인증 -->
+    <div class="node dot" id="Handoff" style="--c:var(--auth);left:0;top:160px"><b>DeviceHandoffCode</b><span>앱 세션 교환 코드</span></div>
+    <div class="node dot" id="Device" style="--c:var(--auth);left:0;top:270px"><b>DeviceCredential</b><span>등록 기기 = 세션</span></div>
+    <div class="node dot" id="Push" style="--c:var(--auth);left:0;top:380px"><b>PushToken</b><span>기기별 FCM 토큰</span></div>
+    <div class="node dot" id="User" style="--c:var(--auth);left:219px;top:270px"><b>User</b><span>사람</span></div>
+
+    <div class="node dot hub" id="Membership" style="--c:var(--kok);left:438px;top:270px"><b>Membership</b><span>매장 소속 · 역할·권한</span></div>
+
+    <!-- 노무·알림·이력 -->
+    <div class="node dot" id="Event" style="--c:var(--labor);left:876px;top:130px"><b>MembershipEvent</b><span>역할·퇴사 이력</span></div>
+    <div class="node dot" id="Labor" style="--c:var(--labor);left:876px;top:220px"><b>LaborReview</b><span>노무 의무 안내</span></div>
+    <div class="node dot" id="Reminder" style="--c:var(--labor);left:876px;top:310px"><b>ShiftReminder</b><span>출퇴근 알림 기록</span></div>
+
+    <!-- 근로조건 -->
+    <div class="node dot" id="Schedule" style="--c:var(--terms);left:0;top:490px"><b>…TermsSchedule</b><span>요일별 소정근무</span></div>
+    <div class="node dot" id="Terms" style="--c:var(--terms);left:219px;top:490px"><b>EmploymentTerms</b><span>근로조건 버전</span></div>
+
+    <!-- 근태 -->
+    <div class="node dot" id="Attendance" style="--c:var(--att);left:438px;top:490px"><b>Attendance</b><span>근무 1건</span></div>
+    <div class="node dot" id="Break" style="--c:var(--att);left:219px;top:620px"><b>AttendanceBreak</b><span>실제 휴게</span></div>
+    <div class="node dot" id="Correction" style="--c:var(--att);left:438px;top:620px"><b>CorrectionRequest</b><span>정정 요청</span></div>
+    <div class="node dot" id="Revision" style="--c:var(--att);left:657px;top:620px"><b>AttendanceRevision</b><span>변경 감사 로그</span></div>
+
+    <!-- 임금명세서 -->
+    <div class="node dot" id="Payslip" style="--c:var(--pay);left:876px;top:490px"><b>Payslip</b><span>임금명세서</span></div>
+    <div class="node dot" id="PayslipLine" style="--c:var(--pay);left:876px;top:620px"><b>PayslipLine</b><span>지급·공제 항목</span></div>
+
+    <!-- 독립 -->
+    <div class="group" style="left:0;top:740px;width:1072px;height:0;border:0;background:none"><i style="left:0">관계 없이 따로 쓰는 테이블</i></div>
+    <div class="node solo" style="left:0;top:752px;width:330px;height:46px;flex-direction:row;align-items:center;gap:10px"><b>OtpCode</b><span>휴대폰 인증번호 해시</span></div>
+    <div class="node solo" style="left:350px;top:752px;width:350px;height:46px;flex-direction:row;align-items:center;gap:10px"><b>IdempotencyKey</b><span>출퇴근 재시도 같은 응답</span></div>
+    <div class="node solo" style="left:720px;top:752px;width:352px;height:46px;flex-direction:row;align-items:center;gap:10px"><b>LaborRuleSet</b><span>연도별 최저임금·가산 비율</span></div>
+  </div>
+
+  <div class="legend">
+    <em style="--c:var(--auth)">사용자·인증</em>
+    <em style="--c:var(--store)">매장</em>
+    <em style="--c:var(--terms)">근로조건</em>
+    <em style="--c:var(--att)">근태</em>
+    <em style="--c:var(--labor)">노무·알림·이력</em>
+    <em style="--c:var(--pay)">임금명세서</em>
+    <em class="crow">1 : N (갈래 쪽이 N)</em>
+    <em class="dash">1 : 0..1</em>
+  </div>
+  <div class="note">Attendance·Payslip은 조회용 storeId도 함께 가지고, StoreInvitation은 재등록 대상 Membership을 가리켜요. 그림에서는 선을 줄이려고 생략했어요.</div>
+</div>
+
+<script type="module">
+  import { drawWires } from './wires.js';
+  await document.fonts.ready;
+  const STORE_BUS = 100;
+  drawWires(document.getElementById('stage'), [
+    ...['StoreQrToken', 'StoreInvitation', 'Headcount', 'Subscription'].map((id) => ['Store', id, { elbowY: STORE_BUS }]),
+    ['Store', 'StoreQrDesign', { kind: 'one', elbowY: STORE_BUS }],
+    ['Store', 'Membership'],
+    ['User', 'Membership'],
+    ['User', 'Handoff', { elbowX: 207 }],
+    ['User', 'Device'],
+    ['Device', 'Push', { kind: 'one' }],
+    ['Membership', 'Event', { elbowX: 780 }],
+    ['Membership', 'Labor', { elbowX: 780 }],
+    ['Membership', 'Reminder', { elbowX: 780 }],
+    ['Membership', 'Terms', { elbowY: 420 }],
+    ['Membership', 'Attendance'],
+    ['Membership', 'Payslip', { elbowY: 420 }],
+    ['Terms', 'Schedule'],
+    ['Terms', 'Attendance'],
+    ['Attendance', 'Break', { elbowY: 586 }],
+    ['Attendance', 'Correction'],
+    ['Attendance', 'Revision', { elbowY: 586 }],
+    ['Correction', 'Revision'],
+    ['Payslip', 'PayslipLine'],
+  ]);
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>

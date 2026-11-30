@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>출근콕 시스템 구조</title>
+<link rel="stylesheet" href="base.css" />
+<style>
+  .stage { height: 600px; }
+  .node.big { padding: 14px 18px; }
+  .node.big b { font-size: 18px; }
+  .node.big span { font-size: 14px; line-height: 1.45; }
+  .node.kok { border-color: var(--kok); }
+  .node.kok b { color: var(--kok); }
+  .node.ext { background: #fbfaf8; }
+  .node.db { border-radius: 18px; border-width: 2px; border-color: var(--ink); }
+  .bridge {
+    position: absolute; z-index: 2; left: 186px; top: 160px; width: 150px; text-align: left;
+    font-size: 13px; font-weight: 700; color: var(--kok);
+  }
+  .bridge small { display: block; font-weight: 500; color: var(--sub); margin-top: 2px; }
+</style>
+</head>
+<body data-height="960">
+<div class="sheet">
+  <div class="head">
+    <div class="num">ARCHITECTURE</div>
+    <div class="tag">시스템 구조</div>
+    <div class="title">웹 하나로 앱과 PC를 같이</div>
+    <div class="desc">화면·API·배치는 Next.js 한 곳에 있어요. 앱은 WebView 셸로 감싸고, 카메라·위치·푸시·파일만 네이티브가 맡아요.</div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="group" style="left:0;top:20px;width:340px;height:360px"><i>직원·사장님 폰 · apps/mobile</i></div>
+    <div class="group" style="left:396px;top:20px;width:340px;height:560px"><i>apps/web · Next.js 15</i></div>
+    <div class="group" style="left:792px;top:20px;width:280px;height:560px"><i>데이터 · 외부 서비스</i></div>
+
+    <div class="node big" id="shell" style="left:20px;top:52px;width:300px">
+      <b>RN 셸 · Expo 58</b><span>QR 스캐너 · 위치 · FCM 푸시 · 파일 저장</span>
+    </div>
+    <div class="bridge">app-bridge<small>postMessage<br/>zod 로 양쪽 검증</small></div>
+    <div class="node big kok" id="webview" style="left:20px;top:250px;width:300px">
+      <b>WebView</b><span>apps/web 화면을 그대로 띄움</span>
+    </div>
+    <div class="node big" id="pc" style="left:20px;top:450px;width:300px">
+      <b>사장님 PC 브라우저</b><span>같은 화면 · 정산 CSV 내려받기</span>
+    </div>
+
+    <div class="node big" id="pages" style="left:416px;top:52px;width:300px">
+      <b>화면 · App Router</b><span>/me 직원 · /owner 사장님 · /invite · /p QR</span>
+    </div>
+    <div class="node big" id="api" style="left:416px;top:170px;width:300px">
+      <b>API · /api/v1/*</b><span>출퇴근 · 정정 · 근로조건 · 정산 · 명세서</span>
+    </div>
+    <div class="node big kok" id="features" style="left:416px;top:300px;width:300px">
+      <b>src/features/*</b><span>attendance · labor · payroll · payslip<br/>qr-card · staff · store · auth · push</span>
+    </div>
+    <div class="node big" id="jobs" style="left:416px;top:470px;width:300px">
+      <b>배치 · /api/internal/jobs</b><span>노무 재평가 · 명세서 초안 · 출퇴근 알림</span>
+    </div>
+
+    <div class="node big db" id="db" style="left:812px;top:52px;width:240px">
+      <b>PostgreSQL</b><span>packages/db · Prisma 6<br/>raw SQL 제약</span>
+    </div>
+    <div class="node ext" id="fcm" style="left:812px;top:186px;width:240px"><b>Firebase FCM</b><span>푸시 발송</span></div>
+    <div class="node ext" id="kakao" style="left:812px;top:276px;width:240px"><b>카카오 장소 검색</b><span>매장 위치 등록</span></div>
+    <div class="node ext" id="nts" style="left:812px;top:366px;width:240px"><b>국세청 상태조회</b><span>사업자번호 확인</span></div>
+    <div class="node ext" id="cron" style="left:812px;top:470px;width:240px"><b>외부 스케줄러</b><span>KST · Bearer CRON_SECRET</span></div>
+  </div>
+
+  <div class="legend">
+    <em style="--c:#8f877e">요청 흐름</em>
+    <em style="--c:var(--kok)">푸시</em>
+  </div>
+</div>
+
+<script type="module">
+  import { drawWires } from './wires.js';
+  await document.fonts.ready;
+  drawWires(document.getElementById('stage'), [
+    ['shell', 'webview', { kind: 'arrow', both: true }],
+    ['webview', 'pages', { kind: 'arrow', elbowX: 366 }],
+    ['pc', 'pages', { kind: 'arrow', elbowX: 366 }],
+    ['pages', 'api', { kind: 'arrow' }],
+    ['api', 'features', { kind: 'arrow' }],
+    ['jobs', 'features', { kind: 'arrow' }],
+    ['features', 'db', { kind: 'arrow', elbowX: 762 }],
+    ['features', 'kakao', { kind: 'arrow', elbowX: 762 }],
+    ['features', 'nts', { kind: 'arrow', elbowX: 762 }],
+    ['features', 'fcm', { kind: 'arrow', elbowX: 762 }],
+    ['cron', 'jobs', { kind: 'arrow' }],
+    ['fcm', 'shell', { kind: 'push', via: [[1072, 222], [1100, 222], [1100, -16], [170, -16]], label: '푸시 알림', labelAt: [600, -16] }],
+  ]);
+  document.body.dataset.ready = '1';
+</script>
+</body>
+</html>
