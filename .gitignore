@@ -8,3 +8,4 @@ next-env.d.ts
 
 GoogleService-Info.plist
 google-services.json
+dist/

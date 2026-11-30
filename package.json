@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pnpm --filter @chulgeunkok/web dev",
-    "build": "pnpm --filter @chulgeunkok/web build",
+    "dev": "pnpm --parallel --filter @chulgeunkok/web --filter @chulgeunkok/api dev",
+    "build": "pnpm --filter @chulgeunkok/web --filter @chulgeunkok/api build",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
     "db:dev": "pnpm --filter @chulgeunkok/db dev:db",

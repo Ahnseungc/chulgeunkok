@@ -8,12 +8,23 @@ import { PayrollModule } from '@/features/payroll/payroll.module';
 import { PayslipModule } from '@/features/payslip/payslip.module';
 import { StaffModule } from '@/features/staff/staff.module';
 import { StoreModule } from '@/features/store/store.module';
+import { JobsModule } from '@/jobs/jobs.module';
 import { DbModule } from '@/server/db.provider';
 import { SessionGuard } from '@/server/http/session.guard';
 
-/** 도메인 컨트롤러는 Task 3~8 에서 붙는다 */
+/** 도메인 모듈 모음 */
 @Module({
-  imports: [DbModule, AuthModule, StoreModule, StaffModule, AttendanceModule, LaborModule, PayrollModule, PayslipModule],
+  imports: [
+    DbModule,
+    AuthModule,
+    StoreModule,
+    StaffModule,
+    AttendanceModule,
+    LaborModule,
+    PayrollModule,
+    PayslipModule,
+    JobsModule,
+  ],
   providers: [{ provide: APP_GUARD, useClass: SessionGuard }],
 })
 export class AppModule {}
