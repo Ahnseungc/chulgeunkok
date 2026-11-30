@@ -16,7 +16,9 @@ async function bootstrap(): Promise<void> {
   // 프록시(web) 뒤라 Host·X-Forwarded-* 를 믿지 않는다
   app.set('trust proxy', false);
   configureApp(app);
-  await app.listen(Number(process.env.PORT ?? DEFAULT_PORT));
+  const port = Number(process.env.PORT ?? DEFAULT_PORT);
+  await app.listen(port);
+  console.log(`[api] NODE_ENV=${process.env.NODE_ENV ?? ''} port=${port}`);
 }
 
 void bootstrap();
