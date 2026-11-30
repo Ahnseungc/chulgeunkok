@@ -33,4 +33,9 @@ describe('getAppOrigin', () => {
     vi.stubEnv('APP_ORIGIN', 'chulgeunkok.app');
     expect(() => getAppOrigin()).toThrow('APP_ORIGIN');
   });
+
+  it.each(['localhost:3020', 'chulgeunkok.app:443', 'mailto:a@b'])('http(s) 가 아닌 APP_ORIGIN(%s)이면 throw', (value) => {
+    vi.stubEnv('APP_ORIGIN', value);
+    expect(() => getAppOrigin()).toThrow('APP_ORIGIN');
+  });
 });

@@ -1,3 +1,4 @@
+const ORIGIN_PROTOCOLS = new Set(['http:', 'https:']);
 const DEV_APP_ORIGIN = 'http://localhost:3020';
 
 /**
@@ -11,11 +12,16 @@ export function getAppOrigin(): string {
   return DEV_APP_ORIGIN;
 }
 
-/** 끝 슬래시·경로를 떼어 origin 으로 정규화한다. URL 이 아니면 기동을 멈춘다 */
+/** 끝 슬래시·경로를 떼어 origin 으로 정규화한다. http(s) URL 이 아니면 기동을 멈춘다 */
 function parseOrigin(value: string): string {
+  const invalid = new Error(`APP_ORIGIN 이 올바른 URL 이 아니에요: ${value}`);
+  let url: URL;
   try {
-    return new URL(value).origin;
+    url = new URL(value);
   } catch {
-    throw new Error(`APP_ORIGIN 이 올바른 URL 이 아니에요: ${value}`);
+    throw invalid;
   }
+  // 'localhost:3020' 은 protocol 이 localhost:, 'mailto:a@b' 는 origin 이 'null' 이라 링크가 null/... 이 된다
+  if (!ORIGIN_PROTOCOLS.has(url.protocol) || url.origin === 'null') throw invalid;
+  return url.origin;
 }
