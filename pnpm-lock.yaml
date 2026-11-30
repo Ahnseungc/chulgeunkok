@@ -165,9 +165,6 @@ importers:
       '@chulgeunkok/app-bridge':
         specifier: workspace:*
         version: link:../../packages/app-bridge
-      '@chulgeunkok/db':
-        specifier: workspace:*
-        version: link:../../packages/db
       '@chulgeunkok/domain':
         specifier: workspace:*
         version: link:../../packages/domain
@@ -180,9 +177,6 @@ importers:
       es-toolkit:
         specifier: ^1.53.1
         version: 1.53.1
-      firebase-admin:
-        specifier: ^14.5.0
-        version: 14.5.0(@firebase/app-compat@0.5.20)(@firebase/app@0.16.4)
       framer-motion:
         specifier: ^12.43.0
         version: 12.43.0(@emotion/is-prop-valid@1.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -208,9 +202,6 @@ importers:
         specifier: ^3.25.76
         version: 3.25.76
     devDependencies:
-      '@electric-sql/pglite':
-        specifier: 0.3.14
-        version: 0.3.14
       '@testing-library/react':
         specifier: ^16.3.3
         version: 16.3.3(@testing-library/dom@10.4.2)(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -229,9 +220,6 @@ importers:
       jsdom:
         specifier: ^31.0.0
         version: 31.0.0(@noble/hashes@1.8.0)
-      pglite-prisma-adapter:
-        specifier: 0.6.1
-        version: 0.6.1(@electric-sql/pglite@0.3.14)(@prisma/client@6.19.0(prisma@6.19.0(typescript@5.9.3))(typescript@5.9.3))
       typescript:
         specifier: ^5.9.3
         version: 5.9.3
