@@ -164,6 +164,44 @@ describe('HTTP 공통 계약', () => {
     ]);
   });
 
+  it('지원하지 않는 charset 본문은 500 이 아니라 400 VALIDATION_FAILED', async () => {
+    const res = await t
+      .request()
+      .post('/api/v1/__test/echo')
+      .set('content-type', 'application/json; charset=koi8-r')
+      .send('{"name":"a"}');
+    expect([res.status, res.body.error.code, res.body.error.message]).toEqual([
+      400,
+      'VALIDATION_FAILED',
+      INVALID_JSON_MESSAGE,
+    ]);
+  });
+
+  it('지원하지 않는 content-encoding 본문은 500 이 아니라 400 VALIDATION_FAILED', async () => {
+    const res = await t
+      .request()
+      .post('/api/v1/__test/echo')
+      .set('content-type', 'application/json')
+      .set('content-encoding', 'koi8')
+      .send('{"name":"a"}');
+    expect([res.status, res.body.error.code]).toEqual([400, 'VALIDATION_FAILED']);
+  });
+
+  it('압축 해제에 실패하는 content-encoding: br 본문도 400 VALIDATION_FAILED', async () => {
+    const res = await t
+      .request()
+      .post('/api/v1/__test/echo')
+      .set('content-type', 'application/json')
+      .set('content-encoding', 'br')
+      .send('{"name":"a"}');
+    expect([res.status, res.body.error.code]).toEqual([400, 'VALIDATION_FAILED']);
+  });
+
+  it('x-powered-by 헤더를 내보내지 않는다', async () => {
+    const res = await t.request().get('/api/v1/__test/public');
+    expect(res.headers['x-powered-by']).toBeUndefined();
+  });
+
   it('?a=1&a=2 는 a=2 로 검증된다', async () => {
     const res = await t.request().get('/api/v1/__test/query?a=1&a=2');
     expect([res.status, res.body]).toEqual([200, { a: '2' }]);

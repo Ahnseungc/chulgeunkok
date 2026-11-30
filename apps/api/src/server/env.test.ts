@@ -23,4 +23,14 @@ describe('getAppOrigin', () => {
     vi.stubEnv('APP_ORIGIN', 'https://chulgeunkok.app');
     expect(getAppOrigin()).toBe('https://chulgeunkok.app');
   });
+
+  it('끝 슬래시를 떼어 origin 으로 정규화한다', () => {
+    vi.stubEnv('APP_ORIGIN', 'https://chulgeunkok.app/');
+    expect(getAppOrigin()).toBe('https://chulgeunkok.app');
+  });
+
+  it('URL 이 아닌 APP_ORIGIN 이면 throw', () => {
+    vi.stubEnv('APP_ORIGIN', 'chulgeunkok.app');
+    expect(() => getAppOrigin()).toThrow('APP_ORIGIN');
+  });
 });

@@ -13,6 +13,7 @@ const JSON_BODY_LIMIT = '1mb';
 export function configureApp(app: NestExpressApplication): void {
   // Express 기본 ETag·304 는 Next 에 없던 동작이라 끈다
   app.set('etag', false);
+  app.disable('x-powered-by');
   app.use(cookieParser());
   app.useBodyParser('json', { limit: JSON_BODY_LIMIT });
   app.use(convertBodyParserError);
@@ -21,7 +22,7 @@ export function configureApp(app: NestExpressApplication): void {
 
 /**
  * Nest 는 깨진 JSON(SyntaxError, status 400)을 필터에 넘기기 전에 BadRequestException 으로 바꿔
- * body-parser `type` 이 사라진다. 파서 바로 뒤에서 ApiError 로 먼저 바꿔 필터가 같은 바디로 응답하게 한다
+ * body-parser `type` 이 사라진다(charset·encoding 오류 등 4xx 는 필터가 HttpException 으로 받는다). 파서 바로 뒤에서 ApiError 로 먼저 바꿔 필터가 같은 바디로 응답하게 한다
  */
 function convertBodyParserError(error: unknown, _req: Request, _res: Response, next: NextFunction): void {
   next(isBodyParserError(error) ? toApiError(error) : error);

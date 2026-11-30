@@ -6,7 +6,16 @@ const DEV_APP_ORIGIN = 'http://localhost:3020';
  */
 export function getAppOrigin(): string {
   const origin = process.env.APP_ORIGIN;
-  if (origin) return origin;
+  if (origin) return parseOrigin(origin);
   if (process.env.NODE_ENV === 'production') throw new Error('APP_ORIGIN 환경 변수가 필요해요.');
   return DEV_APP_ORIGIN;
+}
+
+/** 끝 슬래시·경로를 떼어 origin 으로 정규화한다. URL 이 아니면 기동을 멈춘다 */
+function parseOrigin(value: string): string {
+  try {
+    return new URL(value).origin;
+  } catch {
+    throw new Error(`APP_ORIGIN 이 올바른 URL 이 아니에요: ${value}`);
+  }
 }
