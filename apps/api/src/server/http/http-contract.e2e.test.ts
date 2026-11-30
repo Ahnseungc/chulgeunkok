@@ -1,5 +1,5 @@
 import { ERROR_CODES } from '@chulgeunkok/domain/error-codes';
-import { Body, Controller, Delete, Get, HttpCode, Post } from '@nestjs/common';
+import { Body, Controller, Delete, ForbiddenException, Get, HttpCode, Post } from '@nestjs/common';
 import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 
@@ -59,6 +59,18 @@ class TestController {
   @Get('boom')
   boom() {
     throw new Error('db password=secret');
+  }
+
+  @Public()
+  @Get('forbidden')
+  forbidden() {
+    throw new ForbiddenException();
+  }
+
+  @Public()
+  @Get('thirdparty-status')
+  thirdPartyStatus() {
+    throw Object.assign(new Error('x'), { status: 404 });
   }
 
   @Public()
@@ -224,6 +236,22 @@ describe('HTTP 공통 계약', () => {
       'INTERNAL',
       false,
     ]);
+  });
+
+  it('Nest 4xx 예외는 JSON 문구가 아닌 VALIDATION_FAILED', async () => {
+    const res = await t.request().get('/api/v1/__test/forbidden');
+    expect([res.status, res.body]).toEqual([
+      400,
+      { error: { code: 'VALIDATION_FAILED', message: ERROR_CODES.VALIDATION_FAILED.message } },
+    ]);
+  });
+
+  it('status 를 가진 일반 Error 는 500 INTERNAL', async () => {
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const res = await t.request().get('/api/v1/__test/thirdparty-status');
+    const logged = consoleError.mock.calls.length;
+    consoleError.mockRestore();
+    expect([res.status, res.body.error.code, logged]).toEqual([500, 'INTERNAL', 1]);
   });
 
   it('POST 성공은 201 이 아니라 200', async () => {
