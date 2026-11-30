@@ -2,6 +2,9 @@
   "name": "chulgeunkok",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
   "scripts": {
     "dev": "pnpm --parallel --filter @chulgeunkok/web --filter @chulgeunkok/api dev",
     "build": "pnpm --filter @chulgeunkok/web --filter @chulgeunkok/api build",

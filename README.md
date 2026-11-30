@@ -120,7 +120,7 @@ QR 카드 PDF·PNG 받기는 웹 `SAVE_FILE` 브릿지로 앱에 파일을 넘�
 
 ## 배치
 
-`/api/internal/jobs/[job]` 를 api 서버(`apps/api`)에 `Authorization: Bearer $CRON_SECRET` 로 호출한다. web 의 rewrites 를 거치지 않고 Nest 를 직접 불러도 된다. 스케줄러(KST 기준)는 레포 밖에서 건다. 레포에는 vercel.json 크론 설정이 없다.
+`/api/internal/jobs/[job]` 를 api 서버(`apps/api`)에 `Authorization: Bearer $CRON_SECRET` 로 호출한다. 스케줄러는 web 프록시가 아니라 api(3021 또는 배포 주소)를 직접 호출한다. Next 외부 rewrites 프록시의 기본 타임아웃(30초)에 걸릴 수 있어서다. 스케줄러(KST 기준)는 레포 밖에서 건다. 레포에는 vercel.json 크론 설정이 없다.
 
 | job | 시각 | 내용 |
 | --- | --- | --- |
@@ -135,6 +135,7 @@ QR 카드 PDF·PNG 받기는 웹 `SAVE_FILE` 브릿지로 앱에 파일을 넘�
 ## 환경 변수
 
 - `API_ORIGIN` (web, `apps/web/.env.example`): api 출처. 기본 `http://localhost:3021`. `next.config.ts` rewrites 가 읽고 `next build` 때 굳는다.
+- 빌드 산출물(`apps/api/dist`)은 `NODE_ENV=production` 으로 고정된다. 실행 시 NODE_ENV 를 따로 주지 않아도 production 보호(APP_ORIGIN 필수, DEV_AUTH 무시 등)가 켜진다.
 - `APP_ORIGIN` (api): 화면 출처. QR·초대 링크·리다이렉트 기준. production 에서 없으면 api 가 기동하지 않는다. 개발 기본 `http://localhost:3020`.
 - `PUSH_PROVIDER` (api): `dev`(로그만) | `fcm`. 기본 `dev`.
 - `FIREBASE_SERVICE_ACCOUNT` (api): `fcm`일 때 서비스 계정 JSON 한 줄. 시크릿.
